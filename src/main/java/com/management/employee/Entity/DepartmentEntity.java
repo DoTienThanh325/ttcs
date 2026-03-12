@@ -12,7 +12,7 @@ import java.util.*;
 public class DepartmentEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer Id;
+    private Integer id;
 
     @Column(name = "name", nullable = false)
     private String name;

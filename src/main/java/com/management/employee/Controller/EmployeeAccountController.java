@@ -6,7 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.management.employee.Service.EmployeeAccountService;
-import com.management.employee.model.EmployeeAccountDTO;
+import com.management.employee.model.EmployeeAccountLoginDTO;
 
 import jakarta.validation.Valid;
 
@@ -21,7 +21,7 @@ public class EmployeeAccountController {
     private EmployeeAccountService employeeAccountService;
 
     @PostMapping("/login")
-    public ResponseEntity<String> Login(@Valid @RequestBody EmployeeAccountDTO loginRequest) {
+    public ResponseEntity<String> Login(@Valid @RequestBody EmployeeAccountLoginDTO loginRequest) {
         try {
             String token = employeeAccountService.login(loginRequest.getUsername(), loginRequest.getPassword());
             return ResponseEntity.ok(token);

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.*;
 import lombok.*;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -12,7 +13,7 @@ import lombok.*;
 public class EmployeeDependentsEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer Id;
+    private Integer id;
 
     @Column(name = "name", nullable = false)
     private String name;
@@ -21,13 +22,13 @@ public class EmployeeDependentsEntity {
     private String relationship;
 
     @Column(name = "birthday")
-    private String birthday;
+    private LocalDate birthday;
 
     @Column(name = "deduction_start_date")
-    private String deductionStartDate;
+    private LocalDate deductionStartDate;
 
     @Column(name = "deduction_end_date")
-    private String deductionEndDate;
+    private LocalDate deductionEndDate;
 
     @ManyToOne
     @JoinColumn(name = "employee_id", nullable = false)

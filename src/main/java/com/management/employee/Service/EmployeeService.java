@@ -1,10 +1,9 @@
 package com.management.employee.Service;
 
 import java.util.*;
-
-import com.management.employee.Entity.*;
 import com.management.employee.model.EmployeeDTO;
 import com.management.employee.model.EmployeeHomeAdminDTO;
+import com.management.employee.model.EmployeeSignUpDTO;
 
 public interface EmployeeService {
     EmployeeDTO findById(Integer id);
@@ -13,4 +12,5 @@ public interface EmployeeService {
     List<EmployeeHomeAdminDTO> findByStatus();
     List<EmployeeHomeAdminDTO> findByDepartment_Id(Integer departmentId);
     List<EmployeeHomeAdminDTO> findByJob_JobNameStartingWithIgnoreCaseAndJob_JobNameNotContaining(String jobName, String excludedJobName);
+    void createEmployee(EmployeeSignUpDTO employeeSignUpDTO) throws Exception;
 } 

@@ -1,6 +1,5 @@
 package com.management.employee.Utils;
 
-import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 import com.management.employee.Entity.EmployeeAccountEntity;

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.*;
 import lombok.*;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -12,7 +13,7 @@ import lombok.*;
 public class RewardDisciplineEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer Id;
+    private Integer id;
 
     @Column(name = "type")
     private String type;
@@ -21,7 +22,7 @@ public class RewardDisciplineEntity {
     private Double amount;
 
     @Column(name = "decision_date")
-    private String decisionDate;
+    private LocalDate decisionDate;
 
     @ManyToOne
     @JoinColumn(name = "employee_id", nullable = false)

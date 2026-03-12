@@ -12,7 +12,7 @@ import lombok.*;
 public class EducationLevelEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer Id;
+    private Integer id;
 
     @Column(name = "institution")
     private String institution;

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.*;
 import lombok.*;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -12,16 +13,16 @@ import lombok.*;
 public class TaskAssignmentEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer Id;
+    private Integer id;
 
     @Column(name = "assigned_date")
-    private String assignedDate;
+    private LocalDate assignedDate;
 
     @Column(name = "personal_status")
     private String personalStatus;
 
     @Column(name = "completed_date")
-    private String completedDate;
+    private LocalDate completedDate;
 
     @ManyToOne
     @JoinColumn(name = "staff_id", nullable = false)

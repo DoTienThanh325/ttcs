@@ -4,24 +4,31 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import java.util.*;
+import java.time.LocalDate;
 
 @Getter
 @Setter
 @Entity
 @Table(name = "employee")
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class EmployeeEntity {
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
-        private Integer Id;
+        private Integer id;
 
         @Column(name = "name")
         private String name;
 
         @Column(name = "birthday")
-        private String birthday;
+        private LocalDate birthday;
 
         @Column(name = "gender")
         private String gender;
+
+        @Column(name = "email")
+        private String email;
 
         @Column(name = "address")
         private String address;
@@ -30,7 +37,8 @@ public class EmployeeEntity {
         private String phoneNumber;
 
         // Hợp đồng lao động
-        @OneToOne(mappedBy = "employee")
+        @OneToOne(mappedBy = "employee", cascade = { CascadeType.PERSIST,
+                        CascadeType.MERGE }, orphanRemoval = true)
         @JsonIgnore
         private ContractEntity contract;
 
@@ -53,7 +61,8 @@ public class EmployeeEntity {
         private List<EducationLevelEntity> educationLevels = new ArrayList<>();
 
         // Tài khoản nhân viên
-        @OneToOne(mappedBy = "employee")
+        @OneToOne(mappedBy = "employee", cascade = { CascadeType.PERSIST,
+                        CascadeType.MERGE }, orphanRemoval = true)
         @JsonIgnore
         private EmployeeAccountEntity employeeAccount;
 

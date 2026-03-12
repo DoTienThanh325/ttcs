@@ -1,0 +1,100 @@
+package com.management.employee.Converter;
+
+import java.util.*;
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import com.management.employee.Entity.DepartmentEntity;
+import com.management.employee.Utils.DateFormatter;
+import com.management.employee.Entity.EducationLevelEntity;
+import com.management.employee.Entity.EmployeeDependentsEntity;
+import com.management.employee.Entity.EmployeeEntity;
+import com.management.employee.Entity.JobEntity;
+import com.management.employee.Repository.*;
+import com.management.employee.model.EducationLevelDTO;
+import com.management.employee.model.EmployeeDTO;
+import com.management.employee.model.EmployeeDependentsDTO;
+import com.management.employee.model.EmployeeHomeAdminDTO;
+import com.management.employee.model.EmployeeSignUpDTO;
+
+@Component
+public class EmployeeConverter {
+    @Autowired
+    private ModelMapper modelMapper;
+
+    @Autowired
+    private DepartmentRepository DepartmentRepository;
+
+    @Autowired
+    private JobRepository JobRepository;
+
+    public EmployeeDTO convertToDTO(EmployeeEntity employeeEntity) {
+        EmployeeDTO employeeDTO = modelMapper.map(employeeEntity, EmployeeDTO.class);
+        employeeDTO.setDepartment(employeeEntity.getDepartment().getName());
+        employeeDTO.setJob(employeeEntity.getJob().getJobName());
+        employeeDTO.setAvatarUrl(employeeEntity.getEmployeeAccount().getAvatarUrl());
+        employeeDTO.setBasicSalary(
+                employeeEntity.getContract() != null ? employeeEntity.getContract().getBasicSalary() : null);
+        employeeDTO.setStartContractDate(employeeEntity.getContract() != null
+                ? DateFormatter.formatToVietnamese(employeeEntity.getContract().getStartDate())
+                : null);
+        employeeDTO.setEndContractDate(employeeEntity.getContract() != null
+                ? DateFormatter.formatToVietnamese(employeeEntity.getContract().getEndDate())
+                : null);
+        employeeDTO.setBirthday(
+                employeeEntity.getBirthday() != null ? DateFormatter.formatToVietnamese(employeeEntity.getBirthday())
+                        : null);
+
+        List<EducationLevelEntity> educationLevels = employeeEntity.getEducationLevels();
+        List<EducationLevelDTO> educationLevelList = new ArrayList<>();
+        for (EducationLevelEntity educationLevel : educationLevels) {
+            EducationLevelDTO educationLevelDTO = new EducationLevelDTO(educationLevel.getInstitution(),
+                    educationLevel.getMajor(), educationLevel.getQualification());
+            educationLevelList.add(educationLevelDTO);
+        }
+        employeeDTO.setEducationLevelList(educationLevelList);
+
+        List<EmployeeDependentsEntity> dependents = employeeEntity.getEmployeeDependents();
+        List<EmployeeDependentsDTO> dependentsList = new ArrayList<>();
+        for (EmployeeDependentsEntity dependent : dependents) {
+            EmployeeDependentsDTO dependentDTO = new EmployeeDependentsDTO(dependent.getName(),
+                    dependent.getRelationship());
+            dependentsList.add(dependentDTO);
+        }
+        employeeDTO.setDependentsList(dependentsList);
+        return employeeDTO;
+    }
+
+    public EmployeeHomeAdminDTO convertToHomeAdminDTO(EmployeeEntity employeeEntity) {
+        EmployeeHomeAdminDTO employeeHomeAdminDTO = modelMapper.map(employeeEntity, EmployeeHomeAdminDTO.class);
+        employeeHomeAdminDTO.setDepartment(employeeEntity.getDepartment().getName());
+        employeeHomeAdminDTO.setJob(employeeEntity.getJob().getJobName());
+        employeeHomeAdminDTO.setStatus(
+                employeeEntity.getEmployeeAccount().getStatus().equalsIgnoreCase("ONLINE") ? "Online" : "Offline");
+        return employeeHomeAdminDTO;
+    }
+
+//     public EmployeeEntity convertToEntity(EmployeeSignUpDTO employeeSignUpDTO) throws Exception  {
+//         EmployeeEntity employeeEntity = modelMapper.map(employeeSignUpDTO, EmployeeEntity.class);
+
+//         DepartmentEntity departmentEntity = DepartmentRepository.findByName(employeeSignUpDTO.getDepartment());
+//         if (departmentEntity == null) {
+//                 throw new Exception("Department not found: " + employeeSignUpDTO.getDepartment());
+//         }
+//         employeeEntity.setDepartment(departmentEntity);
+
+//         JobEntity jobEntity = JobRepository.findByJobName(employeeSignUpDTO.getJob());
+//         if (jobEntity == null) {
+//                 throw new Exception("Job not found: " + employeeSignUpDTO.getJob());
+//         }
+//         employeeEntity.setJob(jobEntity);
+
+//         // Parse Vietnamese date format if provided
+//         if (employeeSignUpDTO.getBirthday() != null) {
+//             employeeEntity.setBirthday(DateFormatter.parseVietnamese(employeeSignUpDTO.getBirthday()));
+//         }
+
+//         return employeeEntity;
+//     }
+
+}

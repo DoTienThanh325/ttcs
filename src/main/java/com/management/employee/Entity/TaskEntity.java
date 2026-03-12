@@ -12,7 +12,7 @@ import lombok.*;
 public class TaskEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer Id;
+    private Integer id;
 
     @Column(name = "title", nullable = false)
     private String title;

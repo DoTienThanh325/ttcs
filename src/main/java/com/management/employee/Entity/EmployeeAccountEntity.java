@@ -15,10 +15,13 @@ import lombok.*;
 @Setter
 @Entity
 @Table(name = "employee_account")
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class EmployeeAccountEntity implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer Id;
+    private Integer id;
 
     @Column(name = "username", nullable = false, unique = true)
     private String username;

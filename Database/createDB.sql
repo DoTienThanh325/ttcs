@@ -17,7 +17,7 @@ DROP TABLE IF EXISTS insurance CASCADE;
 DROP TABLE IF EXISTS education_level CASCADE;
 DROP TABLE IF EXISTS job CASCADE;
 DROP TABLE IF EXISTS department CASCADE;
-
+DROP TABLE IF EXISTS manager_department CASCADE;
 -- ========================
 -- TABLE: department
 -- ========================
@@ -44,6 +44,7 @@ CREATE TABLE employee (
     name VARCHAR(255) NOT NULL,
     birthday DATE,
     gender VARCHAR(20),
+	email VARCHAR(255),
     address VARCHAR(255),
     phone_number VARCHAR(20),
     department_id INTEGER NOT NULL,

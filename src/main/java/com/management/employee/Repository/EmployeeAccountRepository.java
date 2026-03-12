@@ -8,4 +8,5 @@ import com.management.employee.Entity.EmployeeAccountEntity;
 
 public interface EmployeeAccountRepository extends JpaRepository<EmployeeAccountEntity, Integer> {
     Optional<EmployeeAccountEntity> findByUsername(String username);
+    boolean existsByUsername(String username);
 }

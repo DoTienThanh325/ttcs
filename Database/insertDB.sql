@@ -33,74 +33,74 @@ INSERT INTO job (id, job_name, salary_coefficient) VALUES
 -- 3. THÊM DỮ LIỆU NHÂN VIÊN (EMPLOYEE) - 50 Nhân viên
 -- ==========================================
 -- (Quy ước: 1-2 Lãnh đạo | 3-5 Giám đốc | 6-11 Trưởng phòng | 12-50 Staff)
-INSERT INTO employee (id, name, birthday, gender, address, phone_number, department_id, job_id) VALUES
+INSERT INTO employee (id, name, birthday, gender, email, address, phone_number, department_id, job_id) VALUES
 -- Lãnh đạo (ADMIN)
-(1, 'Trần Đại Quang', '1975-05-12', 'Nam', 'Hà Nội', '0901234567', 1, 1),
-(2, 'Lê Thị Mỹ', '1980-08-22', 'Nữ', 'TP.HCM', '0901234568', 1, 2),
+(1, 'Trần Đại Quang', '1975-05-12', 'Nam', 'quang.tran@company.com', 'Hà Nội', '0901234567', 1, 1),
+(2, 'Lê Thị Mỹ', '1980-08-22', 'Nữ', 'my.le@company.com', 'TP.HCM', '0901234568', 1, 2),
 
 -- Ban Giám đốc (MANAGER)
-(3, 'Nguyễn Văn Công', '1982-11-05', 'Nam', 'Hà Nội', '0912345003', 2, 3), -- CTO
-(4, 'Phạm Thu Tài', '1985-02-14', 'Nữ', 'Đà Nẵng', '0912345004', 2, 4), -- CFO
-(5, 'Hoàng Trọng Ma', '1983-07-19', 'Nam', 'TP.HCM', '0912345005', 2, 5), -- CMO
+(3, 'Nguyễn Văn Công', '1982-11-05', 'Nam', 'cong.nguyen@company.com', 'Hà Nội', '0912345003', 2, 3), -- CTO
+(4, 'Phạm Thu Tài', '1985-02-14', 'Nữ', 'tai.pham@company.com', 'Đà Nẵng', '0912345004', 2, 4), -- CFO
+(5, 'Hoàng Trọng Ma', '1983-07-19', 'Nam', 'ma.hoang@company.com', 'TP.HCM', '0912345005', 2, 5), -- CMO
 
 -- Trưởng phòng (LEAD)
-(6, 'Vũ Đức Code', '1988-09-10', 'Nam', 'Hà Nội', '0987654006', 3, 6),
-(7, 'Đặng Thị System', '1989-12-01', 'Nữ', 'Hà Nội', '0987654007', 4, 6),
-(8, 'Bùi Văn Kế', '1987-04-20', 'Nam', 'Đà Nẵng', '0987654008', 5, 7),
-(9, 'Đỗ Thị Tiền', '1990-06-15', 'Nữ', 'Hà Nội', '0987654009', 6, 7),
-(10, 'Lý Công Truyền', '1988-03-30', 'Nam', 'TP.HCM', '0987654010', 7, 8),
-(11, 'Trương Mỹ Sale', '1991-01-25', 'Nữ', 'TP.HCM', '0987654011', 8, 8),
+(6, 'Vũ Đức Code', '1988-09-10', 'Nam', 'code.vu@company.com', 'Hà Nội', '0987654006', 3, 6),
+(7, 'Đặng Thị System', '1989-12-01', 'Nữ', 'system.dang@company.com', 'Hà Nội', '0987654007', 4, 6),
+(8, 'Bùi Văn Kế', '1987-04-20', 'Nam', 'ke.bui@company.com', 'Đà Nẵng', '0987654008', 5, 7),
+(9, 'Đỗ Thị Tiền', '1990-06-15', 'Nữ', 'tien.do@company.com', 'Hà Nội', '0987654009', 6, 7),
+(10, 'Lý Công Truyền', '1988-03-30', 'Nam', 'truyen.ly@company.com', 'TP.HCM', '0987654010', 7, 8),
+(11, 'Trương Mỹ Sale', '1991-01-25', 'Nữ', 'sale.truong@company.com', 'TP.HCM', '0987654011', 8, 8),
 
 -- Nhân viên (STAFF) - Phòng Phát triển phần mềm (Dept 3)
-(12, 'Nguyễn Dev 1', '1995-01-01', 'Nam', 'Hà Nội', '0911000012', 3, 9),
-(13, 'Trần Dev 2', '1996-02-02', 'Nữ', 'Hà Nội', '0911000013', 3, 9),
-(14, 'Lê Dev 3', '1994-03-03', 'Nam', 'Hà Nội', '0911000014', 3, 9),
-(15, 'Phạm Dev 4', '1997-04-04', 'Nam', 'Hà Nội', '0911000015', 3, 9),
-(16, 'Hoàng Dev 5', '1995-05-05', 'Nữ', 'Hà Nội', '0911000016', 3, 9),
-(17, 'Vũ Dev 6', '1998-06-06', 'Nam', 'Hà Nội', '0911000017', 3, 9),
-(18, 'Đặng Dev 7', '1996-07-07', 'Nam', 'Hà Nội', '0911000018', 3, 9),
-(19, 'Bùi Dev 8', '1993-08-08', 'Nữ', 'Hà Nội', '0911000019', 3, 9),
-(20, 'Đỗ Dev 9', '1999-09-09', 'Nam', 'Hà Nội', '0911000020', 3, 9),
+(12, 'Nguyễn Dev 1', '1995-01-01', 'Nam', 'dev1.nguyen@company.com', 'Hà Nội', '0911000012', 3, 9),
+(13, 'Trần Dev 2', '1996-02-02', 'Nữ', 'dev2.tran@company.com', 'Hà Nội', '0911000013', 3, 9),
+(14, 'Lê Dev 3', '1994-03-03', 'Nam', 'dev3.le@company.com', 'Hà Nội', '0911000014', 3, 9),
+(15, 'Phạm Dev 4', '1997-04-04', 'Nam', 'dev4.pham@company.com', 'Hà Nội', '0911000015', 3, 9),
+(16, 'Hoàng Dev 5', '1995-05-05', 'Nữ', 'dev5.hoang@company.com', 'Hà Nội', '0911000016', 3, 9),
+(17, 'Vũ Dev 6', '1998-06-06', 'Nam', 'dev6.vu@company.com', 'Hà Nội', '0911000017', 3, 9),
+(18, 'Đặng Dev 7', '1996-07-07', 'Nam', 'dev7.dang@company.com', 'Hà Nội', '0911000018', 3, 9),
+(19, 'Bùi Dev 8', '1993-08-08', 'Nữ', 'dev8.bui@company.com', 'Hà Nội', '0911000019', 3, 9),
+(20, 'Đỗ Dev 9', '1999-09-09', 'Nam', 'dev9.do@company.com', 'Hà Nội', '0911000020', 3, 9),
 
 -- Nhân viên (STAFF) - Phòng IT Support (Dept 4)
-(21, 'Lý IT 1', '1994-10-10', 'Nam', 'Hà Nội', '0911000021', 4, 10),
-(22, 'Trương IT 2', '1995-11-11', 'Nam', 'Hà Nội', '0911000022', 4, 10),
-(23, 'Ngô IT 3', '1997-12-12', 'Nữ', 'Hà Nội', '0911000023', 4, 10),
-(24, 'Dương IT 4', '1996-01-15', 'Nam', 'Hà Nội', '0911000024', 4, 10),
-(25, 'Hồ IT 5', '1998-02-20', 'Nam', 'Hà Nội', '0911000025', 4, 10),
+(21, 'Lý IT 1', '1994-10-10', 'Nam', 'it1.ly@company.com', 'Hà Nội', '0911000021', 4, 10),
+(22, 'Trương IT 2', '1995-11-11', 'Nam', 'it2.truong@company.com', 'Hà Nội', '0911000022', 4, 10),
+(23, 'Ngô IT 3', '1997-12-12', 'Nữ', 'it3.ngo@company.com', 'Hà Nội', '0911000023', 4, 10),
+(24, 'Dương IT 4', '1996-01-15', 'Nam', 'it4.duong@company.com', 'Hà Nội', '0911000024', 4, 10),
+(25, 'Hồ IT 5', '1998-02-20', 'Nam', 'it5.ho@company.com', 'Hà Nội', '0911000025', 4, 10),
 
 -- Nhân viên (STAFF) - Phòng Kế toán (Dept 5)
-(26, 'Nguyễn Kế 1', '1992-03-25', 'Nữ', 'Đà Nẵng', '0911000026', 5, 11),
-(27, 'Trần Kế 2', '1993-04-30', 'Nữ', 'Đà Nẵng', '0911000027', 5, 11),
-(28, 'Lê Kế 3', '1995-05-05', 'Nữ', 'Đà Nẵng', '0911000028', 5, 11),
-(29, 'Phạm Kế 4', '1994-06-10', 'Nam', 'Đà Nẵng', '0911000029', 5, 11),
-(30, 'Hoàng Kế 5', '1996-07-15', 'Nữ', 'Đà Nẵng', '0911000030', 5, 11),
+(26, 'Nguyễn Kế 1', '1992-03-25', 'Nữ', 'ke1.nguyen@company.com', 'Đà Nẵng', '0911000026', 5, 11),
+(27, 'Trần Kế 2', '1993-04-30', 'Nữ', 'ke2.tran@company.com', 'Đà Nẵng', '0911000027', 5, 11),
+(28, 'Lê Kế 3', '1995-05-05', 'Nữ', 'ke3.le@company.com', 'Đà Nẵng', '0911000028', 5, 11),
+(29, 'Phạm Kế 4', '1994-06-10', 'Nam', 'ke4.pham@company.com', 'Đà Nẵng', '0911000029', 5, 11),
+(30, 'Hoàng Kế 5', '1996-07-15', 'Nữ', 'ke5.hoang@company.com', 'Đà Nẵng', '0911000030', 5, 11),
 
 -- Nhân viên (STAFF) - Phòng Tài chính (Dept 6)
-(31, 'Vũ Tài 1', '1991-08-20', 'Nam', 'Hà Nội', '0911000031', 6, 11),
-(32, 'Đặng Tài 2', '1992-09-25', 'Nữ', 'Hà Nội', '0911000032', 6, 11),
-(33, 'Bùi Tài 3', '1994-10-30', 'Nam', 'Hà Nội', '0911000033', 6, 11),
-(34, 'Đỗ Tài 4', '1995-11-05', 'Nam', 'Hà Nội', '0911000034', 6, 11),
-(35, 'Lý Tài 5', '1993-12-10', 'Nữ', 'Hà Nội', '0911000035', 6, 11),
+(31, 'Vũ Tài 1', '1991-08-20', 'Nam', 'tai1.vu@company.com', 'Hà Nội', '0911000031', 6, 11),
+(32, 'Đặng Tài 2', '1992-09-25', 'Nữ', 'tai2.dang@company.com', 'Hà Nội', '0911000032', 6, 11),
+(33, 'Bùi Tài 3', '1994-10-30', 'Nam', 'tai3.bui@company.com', 'Hà Nội', '0911000033', 6, 11),
+(34, 'Đỗ Tài 4', '1995-11-05', 'Nam', 'tai4.do@company.com', 'Hà Nội', '0911000034', 6, 11),
+(35, 'Lý Tài 5', '1993-12-10', 'Nữ', 'tai5.ly@company.com', 'Hà Nội', '0911000035', 6, 11),
 
 -- Nhân viên (STAFF) - Phòng Marketing (Dept 7)
-(36, 'Trương Mar 1', '1995-01-15', 'Nữ', 'TP.HCM', '0911000036', 7, 12),
-(37, 'Ngô Mar 2', '1996-02-20', 'Nam', 'TP.HCM', '0911000037', 7, 12),
-(38, 'Dương Mar 3', '1997-03-25', 'Nữ', 'TP.HCM', '0911000038', 7, 12),
-(39, 'Hồ Mar 4', '1998-04-30', 'Nữ', 'TP.HCM', '0911000039', 7, 12),
-(40, 'Đinh Mar 5', '1994-05-05', 'Nam', 'TP.HCM', '0911000040', 7, 12),
-(41, 'Phan Mar 6', '1995-06-10', 'Nữ', 'TP.HCM', '0911000041', 7, 12),
-(42, 'Đào Mar 7', '1996-07-15', 'Nam', 'TP.HCM', '0911000042', 7, 12),
+(36, 'Trương Mar 1', '1995-01-15', 'Nữ', 'mar1.truong@company.com', 'TP.HCM', '0911000036', 7, 12),
+(37, 'Ngô Mar 2', '1996-02-20', 'Nam', 'mar2.ngo@company.com', 'TP.HCM', '0911000037', 7, 12),
+(38, 'Dương Mar 3', '1997-03-25', 'Nữ', 'mar3.duong@company.com', 'TP.HCM', '0911000038', 7, 12),
+(39, 'Hồ Mar 4', '1998-04-30', 'Nữ', 'mar4.ho@company.com', 'TP.HCM', '0911000039', 7, 12),
+(40, 'Đinh Mar 5', '1994-05-05', 'Nam', 'mar5.dinh@company.com', 'TP.HCM', '0911000040', 7, 12),
+(41, 'Phan Mar 6', '1995-06-10', 'Nữ', 'mar6.phan@company.com', 'TP.HCM', '0911000041', 7, 12),
+(42, 'Đào Mar 7', '1996-07-15', 'Nam', 'mar7.dao@company.com', 'TP.HCM', '0911000042', 7, 12),
 
 -- Nhân viên (STAFF) - Phòng Sales (Dept 8)
-(43, 'Đoàn Sale 1', '1997-08-20', 'Nam', 'TP.HCM', '0911000043', 8, 13),
-(44, 'Châu Sale 2', '1998-09-25', 'Nữ', 'TP.HCM', '0911000044', 8, 13),
-(45, 'Vương Sale 3', '1999-10-30', 'Nam', 'TP.HCM', '0911000045', 8, 13),
-(46, 'Tôn Sale 4', '1995-11-05', 'Nữ', 'TP.HCM', '0911000046', 8, 13),
-(47, 'Lâm Sale 5', '1996-12-10', 'Nam', 'TP.HCM', '0911000047', 8, 13),
-(48, 'Tiêu Sale 6', '1997-01-15', 'Nữ', 'TP.HCM', '0911000048', 8, 13),
-(49, 'Bạch Sale 7', '1994-02-20', 'Nam', 'TP.HCM', '0911000049', 8, 13),
-(50, 'Mạc Sale 8', '1998-03-25', 'Nữ', 'TP.HCM', '0911000050', 8, 13);
+(43, 'Đoàn Sale 1', '1997-08-20', 'Nam', 'sale1.doan@company.com', 'TP.HCM', '0911000043', 8, 13),
+(44, 'Châu Sale 2', '1998-09-25', 'Nữ', 'sale2.chau@company.com', 'TP.HCM', '0911000044', 8, 13),
+(45, 'Vương Sale 3', '1999-10-30', 'Nam', 'sale3.vuong@company.com', 'TP.HCM', '0911000045', 8, 13),
+(46, 'Tôn Sale 4', '1995-11-05', 'Nữ', 'sale4.ton@company.com', 'TP.HCM', '0911000046', 8, 13),
+(47, 'Lâm Sale 5', '1996-12-10', 'Nam', 'sale5.lam@company.com', 'TP.HCM', '0911000047', 8, 13),
+(48, 'Tiêu Sale 6', '1997-01-15', 'Nữ', 'sale6.tieu@company.com', 'TP.HCM', '0911000048', 8, 13),
+(49, 'Bạch Sale 7', '1994-02-20', 'Nam', 'sale7.bach@company.com', 'TP.HCM', '0911000049', 8, 13),
+(50, 'Mạc Sale 8', '1998-03-25', 'Nữ', 'sale8.mac@company.com', 'TP.HCM', '0911000050', 8, 13);
 
 
 -- ==========================================
@@ -109,27 +109,72 @@ INSERT INTO employee (id, name, birthday, gender, address, phone_number, departm
 -- Phân quyền tự động dựa theo ID ở trên
 INSERT INTO employee_account (employee_id, username, password, role, status) VALUES
 -- Lãnh đạo cấp cao (ADMIN)
-(1, 'quang.td', 'hashed_pass', 'ADMIN', 'ACTIVE'),
-(2, 'my.lt', 'hashed_pass', 'ADMIN', 'ACTIVE'),
+(1, 'trandaiquang567', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'ADMIN', 'OFFLINE'),
+(2, 'lethimy568', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'ADMIN', 'OFFLINE'),
 
 -- Giám đốc bộ phận (MANAGER)
-(3, 'cong.nv', 'hashed_pass', 'MANAGER', 'ACTIVE'),
-(4, 'tai.pt', 'hashed_pass', 'MANAGER', 'ACTIVE'),
-(5, 'ma.ht', 'hashed_pass', 'MANAGER', 'ACTIVE'),
+(3, 'nguyenvancong003', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'MANAGER', 'OFFLINE'),
+(4, 'phamthutai004', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'MANAGER', 'OFFLINE'),
+(5, 'hoangtrongma005', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'MANAGER', 'OFFLINE'),
 
 -- Trưởng phòng (LEAD)
-(6, 'code.vd', 'hashed_pass', 'LEAD', 'ACTIVE'),
-(7, 'system.dt', 'hashed_pass', 'LEAD', 'ACTIVE'),
-(8, 'ke.bv', 'hashed_pass', 'LEAD', 'ACTIVE'),
-(9, 'tien.dt', 'hashed_pass', 'LEAD', 'ACTIVE'),
-(10, 'truyen.lc', 'hashed_pass', 'LEAD', 'ACTIVE'),
-(11, 'sale.tm', 'hashed_pass', 'LEAD', 'ACTIVE');
+(6, 'vuduccode006', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'LEAD', 'OFFLINE'),
+(7, 'dangthisystem007', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'LEAD', 'OFFLINE'),
+(8, 'buivanke008', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'LEAD', 'OFFLINE'),
+(9, 'dothitien009', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'LEAD', 'OFFLINE'),
+(10, 'lycongtruyen010', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'LEAD', 'OFFLINE'),
+(11, 'truongmysale011', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'LEAD', 'OFFLINE'),
 
--- Nhân viên (STAFF)
--- Để tránh quá dài, chèn bằng block (từ 12 đến 50)
-INSERT INTO employee_account (employee_id, username, password, role, status)
-SELECT id, 'staff_' || id, 'hashed_pass', 'STAFF', 'ACTIVE'
-FROM employee WHERE id >= 12;
+-- Nhân viên (STAFF) - Phòng Phát triển phần mềm (Dept 3)
+(12, 'nguyendev1012', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(13, 'trandev2013', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(14, 'ledev3014', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(15, 'phamdev4015', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(16, 'hoangdev5016', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(17, 'vudev6017', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(18, 'dangdev7018', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(19, 'buidev8019', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(20, 'dodev9020', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+
+-- Nhân viên (STAFF) - Phòng IT Support (Dept 4)
+(21, 'lyit1021', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(22, 'truongit2022', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(23, 'ngoit3023', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(24, 'duongit4024', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(25, 'hoit5025', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+
+-- Nhân viên (STAFF) - Phòng Kế toán (Dept 5)
+(26, 'nguyenke1026', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(27, 'tranke2027', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(28, 'leke3028', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(29, 'phamke4029', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(30, 'hoangke5030', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+
+-- Nhân viên (STAFF) - Phòng Tài chính (Dept 6)
+(31, 'vutai1031', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(32, 'dangtai2032', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(33, 'buitai3033', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(34, 'dotai4034', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(35, 'lytai5035', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+
+-- Nhân viên (STAFF) - Phòng Marketing (Dept 7)
+(36, 'truongmar1036', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(37, 'ngomar2037', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(38, 'duongmar3038', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(39, 'homar4039', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(40, 'dinhmar5040', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(41, 'phanmar6041', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(42, 'daomar7042', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+
+-- Nhân viên (STAFF) - Phòng Sales (Dept 8)
+(43, 'doansale1043', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(44, 'chausale2044', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(45, 'vuongsale3045', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(46, 'tonsale4046', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(47, 'lamsale5047', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(48, 'tieusale6048', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(49, 'bachsale7049', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE'),
+(50, 'macsale8050', '$2a$12$HqXXZ1TTb4Z0OV9jYUS7X.A1tYCPWRn6FhSVcsGDxjXm92BWw35yS', 'STAFF', 'OFFLINE');
 
 
 -- ==========================================
