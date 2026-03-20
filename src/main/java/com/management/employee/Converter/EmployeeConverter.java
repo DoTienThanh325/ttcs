@@ -1,15 +1,12 @@
 package com.management.employee.Converter;
 
 import java.util.*;
+
+import com.management.employee.Entity.*;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import com.management.employee.Entity.DepartmentEntity;
 import com.management.employee.Utils.DateFormatter;
-import com.management.employee.Entity.EducationLevelEntity;
-import com.management.employee.Entity.EmployeeDependentsEntity;
-import com.management.employee.Entity.EmployeeEntity;
-import com.management.employee.Entity.JobEntity;
 import com.management.employee.Repository.*;
 import com.management.employee.model.EducationLevelDTO;
 import com.management.employee.model.EmployeeDTO;
@@ -58,10 +55,19 @@ public class EmployeeConverter {
         List<EmployeeDependentsDTO> dependentsList = new ArrayList<>();
         for (EmployeeDependentsEntity dependent : dependents) {
             EmployeeDependentsDTO dependentDTO = new EmployeeDependentsDTO(dependent.getName(),
-                    dependent.getRelationship());
+                    dependent.getRelationship(), dependent.getBirthday() != null
+                            ? DateFormatter.formatToVietnamese(dependent.getBirthday())
+                            : null);
             dependentsList.add(dependentDTO);
         }
         employeeDTO.setDependentsList(dependentsList);
+
+        List<InsuranceEntity> insurances = employeeEntity.getInsurances();
+        List<String> insuranceNames = new ArrayList<>();
+        for (InsuranceEntity insurance : insurances) {
+            insuranceNames.add(insurance.getInsuranceName());
+        }
+        employeeDTO.setInsurances(insuranceNames);
         return employeeDTO;
     }
 

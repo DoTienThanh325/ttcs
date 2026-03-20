@@ -9,6 +9,7 @@ public class EmployeeDTO {
     private String name;
     private String birthday;
     private String gender;
+    private String email;
     private String phoneNumber;
     private String address;
     private String department;

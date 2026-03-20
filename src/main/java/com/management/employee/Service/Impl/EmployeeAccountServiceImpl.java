@@ -2,8 +2,14 @@ package com.management.employee.Service.Impl;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Map;
 import java.util.Optional;
 
+import ch.qos.logback.core.util.StringUtil;
+import com.management.employee.Converter.EmployeeConverter;
+import com.management.employee.Entity.EmployeeEntity;
+import com.management.employee.model.EmployeeDTO;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -20,6 +26,9 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 public class EmployeeAccountServiceImpl implements EmployeeAccountService {
+    @Autowired
+    EmployeeConverter employeeConverter;
+
     private final EmployeeAccountRepository employeeAccountRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
@@ -112,4 +121,91 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
         return employeeAccount;
     }
 
+    @Override
+    public void changeAvatar(Integer employeeId, String avatarUrl){
+        EmployeeAccountEntity employeeAccount = employeeAccountRepository.findById(employeeId).orElse(null);
+        if (employeeAccount == null) {
+            throw new RuntimeException("Không tìm thấy tài khoản nhân viên với ID: " + employeeId);
+        }
+        else if (avatarUrl == null || avatarUrl.trim().isEmpty()) {
+            throw new IllegalArgumentException("URL ảnh đại diện không được để trống!");
+        }
+        employeeAccount.setAvatarUrl(avatarUrl);
+        employeeAccountRepository.save(employeeAccount);
+    }
+
+    @Override
+    public EmployeeDTO viewProfile(Integer employeeId) {
+        EmployeeAccountEntity employeeAccount = employeeAccountRepository.findById(employeeId).orElse(null);
+        if (employeeAccount == null) {
+            throw new RuntimeException("Không tìm thấy tài khoản nhân viên với ID: " + employeeId);
+        }
+        EmployeeEntity employee = employeeAccount.getEmployee();
+        if (employee == null) {
+            throw new RuntimeException("Không tìm thấy thông tin nhân viên cho tài khoản ID: " + employeeId);
+        }
+        return employeeConverter.convertToDTO(employee);
+    }
+
+    @Override
+    public void updateInfo(Integer employeeId, EmployeeDTO employeeDTO) {
+        EmployeeAccountEntity employeeAccount = employeeAccountRepository.findById(employeeId).orElseThrow(() -> new RuntimeException("Không tìm thấy tài khoản nhân viên với ID: " + employeeId));
+        EmployeeEntity employee = employeeAccount.getEmployee();
+
+        if (employee == null) {
+            throw new RuntimeException("Không tìm thấy thông tin nhân viên cho tài khoản ID: " + employeeId);
+        }
+
+        if(employeeDTO.getName() != null && !employeeDTO.getName().trim().isEmpty()) {
+            employee.setName(employeeDTO.getName());
+        }
+
+        if(employeeDTO.getEmail() != null && !employeeDTO.getEmail().trim().isEmpty()) {
+            employee.setEmail(employeeDTO.getEmail());
+        }
+
+        if(employeeDTO.getPhoneNumber() != null && !employeeDTO.getPhoneNumber().trim().isEmpty()) {
+            employee.setPhoneNumber(employeeDTO.getPhoneNumber());
+        }
+
+        if(employeeDTO.getAddress() != null && !employeeDTO.getAddress().trim().isEmpty()) {
+            employee.setAddress(employeeDTO.getAddress());
+        }
+
+        if(employeeDTO.getBirthday() != null && !employeeDTO.getBirthday().trim().isEmpty()) {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            LocalDate birthday = LocalDate.parse(employeeDTO.getBirthday(), formatter);
+            employee.setBirthday(birthday);
+        }
+
+        if(employeeDTO.getGender() != null && !employeeDTO.getGender().trim().isEmpty()) {
+            employee.setGender(employeeDTO.getGender());
+        }
+
+        employeeAccountRepository.save(employeeAccount);
+    }
+
+    @Override
+    public void changePassword(Integer employeeId, Map<String, String> request) {
+        EmployeeAccountEntity employeeAccount = employeeAccountRepository.findById(employeeId).orElseThrow(() -> new RuntimeException("Không tìm thấy tài khoản nhân viênvới ID: " + employeeId));
+
+        String currentPassword = request.get("currentPassword");
+        String newPassword = request.get("newPassword");
+
+        if (currentPassword == null || currentPassword.trim().isEmpty()) {
+            throw new IllegalArgumentException("Mật khẩu hiện tại không được để trống!");
+        }
+
+        if (newPassword == null || newPassword.trim().isEmpty()) {
+            throw new IllegalArgumentException("Mật khẩu mới không được để trống!");
+        }
+
+        if (!passwordEncoder.matches(currentPassword, employeeAccount.getPassword())) {
+            throw new RuntimeException("Mật khẩu hiện tại không đúng!");
+        }
+
+        String encodedNewPassword = passwordEncoder.encode(newPassword);
+        employeeAccount.setPassword(encodedNewPassword);
+        employeeAccountRepository.save(employeeAccount);
+    }
 }

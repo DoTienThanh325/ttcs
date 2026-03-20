@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
+
 @Getter
 @Setter
 @NoArgsConstructor  // Bắt buộc phải có cái này cho ModelMapper
@@ -12,4 +14,5 @@ import lombok.Setter;
 public class EmployeeDependentsDTO {
     private String name;
     private String relationship;
+    private String birthday;
 }
