@@ -4,6 +4,7 @@ import com.management.employee.Entity.EmployeeDependentsEntity;
 import com.management.employee.Entity.EmployeeEntity;
 import com.management.employee.Repository.EmployeeRepository;
 import com.management.employee.Service.DependentService;
+import com.management.employee.Utils.DateFormatter;
 import com.management.employee.model.EmployeeDependentsDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,14 +27,13 @@ public class DependentServiceImpl implements DependentService {
             throw new RuntimeException("Danh sách người phụ thuộc không được để trống");
         }
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-
         for (EmployeeDependentsDTO dependentDTO : dependentDTOs) {
-            EmployeeDependentsEntity dependent = new EmployeeDependentsEntity();
-            dependent.setName(dependentDTO.getName());
-            dependent.setRelationship(dependentDTO.getRelationship());
-            dependent.setBirthday(LocalDate.parse(dependentDTO.getBirthday(), formatter));
-            dependent.setEmployee(employee);
+            EmployeeDependentsEntity dependent = EmployeeDependentsEntity.builder()
+                    .name(dependentDTO.getName())
+                    .relationship(dependentDTO.getRelationship())
+                    .birthday(DateFormatter.parseVietnamese(dependentDTO.getBirthday()))
+                    .employee(employee)
+                    .build();
 
             dependents.add(dependent);
         }

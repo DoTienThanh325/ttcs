@@ -2,6 +2,7 @@ package com.management.employee.Service.Impl;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Date;
 import java.util.Map;
 import java.util.Optional;
 
@@ -130,7 +131,7 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
         else if (avatarUrl == null || avatarUrl.trim().isEmpty()) {
             throw new IllegalArgumentException("URL ảnh đại diện không được để trống!");
         }
-        employeeAccount.setAvatarUrl(avatarUrl);
+        EmployeeAccountEntity.builder().avatarUrl(avatarUrl).build();
         employeeAccountRepository.save(employeeAccount);
     }
 
@@ -152,36 +153,9 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
         EmployeeAccountEntity employeeAccount = employeeAccountRepository.findById(employeeId).orElseThrow(() -> new RuntimeException("Không tìm thấy tài khoản nhân viên với ID: " + employeeId));
         EmployeeEntity employee = employeeAccount.getEmployee();
 
-        if (employee == null) {
-            throw new RuntimeException("Không tìm thấy thông tin nhân viên cho tài khoản ID: " + employeeId);
-        }
+        employeeConverter.convertToEntity(employeeDTO, employee);
 
-        if(employeeDTO.getName() != null && !employeeDTO.getName().trim().isEmpty()) {
-            employee.setName(employeeDTO.getName());
-        }
-
-        if(employeeDTO.getEmail() != null && !employeeDTO.getEmail().trim().isEmpty()) {
-            employee.setEmail(employeeDTO.getEmail());
-        }
-
-        if(employeeDTO.getPhoneNumber() != null && !employeeDTO.getPhoneNumber().trim().isEmpty()) {
-            employee.setPhoneNumber(employeeDTO.getPhoneNumber());
-        }
-
-        if(employeeDTO.getAddress() != null && !employeeDTO.getAddress().trim().isEmpty()) {
-            employee.setAddress(employeeDTO.getAddress());
-        }
-
-        if(employeeDTO.getBirthday() != null && !employeeDTO.getBirthday().trim().isEmpty()) {
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-            LocalDate birthday = LocalDate.parse(employeeDTO.getBirthday(), formatter);
-            employee.setBirthday(birthday);
-        }
-
-        if(employeeDTO.getGender() != null && !employeeDTO.getGender().trim().isEmpty()) {
-            employee.setGender(employeeDTO.getGender());
-        }
-
+        employeeAccount.setEmployee(employee);
         employeeAccountRepository.save(employeeAccount);
     }
 
@@ -205,7 +179,7 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
         }
 
         String encodedNewPassword = passwordEncoder.encode(newPassword);
-        employeeAccount.setPassword(encodedNewPassword);
+        EmployeeAccountEntity.builder().password(encodedNewPassword).build();
         employeeAccountRepository.save(employeeAccount);
     }
 }

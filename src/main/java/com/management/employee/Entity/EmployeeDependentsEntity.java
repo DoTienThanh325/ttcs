@@ -9,6 +9,7 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @Entity
+@Builder
 @Table(name = "employee_dependents")
 public class EmployeeDependentsEntity {
     @Id

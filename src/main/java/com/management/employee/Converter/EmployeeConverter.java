@@ -71,6 +71,53 @@ public class EmployeeConverter {
         return employeeDTO;
     }
 
+    public void convertToEntity(EmployeeDTO employeeDTO, EmployeeEntity employeeEntity) {
+        // Manually set fields to avoid ModelMapper ambiguity with contract dates
+        if (employeeDTO.getName() != null && !employeeDTO.getName().trim().isEmpty()) {
+            employeeEntity.setName(employeeDTO.getName());
+        }
+        if (employeeDTO.getEmail() != null && !employeeDTO.getEmail().trim().isEmpty()) {
+            employeeEntity.setEmail(employeeDTO.getEmail());
+        }
+        if (employeeDTO.getPhoneNumber() != null && !employeeDTO.getPhoneNumber().trim().isEmpty()) {
+            employeeEntity.setPhoneNumber(employeeDTO.getPhoneNumber());
+        }
+        if (employeeDTO.getAddress() != null && !employeeDTO.getAddress().trim().isEmpty()) {
+            employeeEntity.setAddress(employeeDTO.getAddress());
+        }
+        if (employeeDTO.getGender() != null && !employeeDTO.getGender().trim().isEmpty()) {
+            employeeEntity.setGender(employeeDTO.getGender());
+        }
+        if (employeeDTO.getBirthday() != null && !employeeDTO.getBirthday().trim().isEmpty()) {
+            employeeEntity.setBirthday(DateFormatter.parseVietnamese(employeeDTO.getBirthday()));
+        }
+
+        // Handle contract dates separately
+        if (employeeDTO.getStartContractDate() != null || employeeDTO.getEndContractDate() != null) {
+            ContractEntity contract = employeeEntity.getContract();
+            if (contract == null) {
+                contract = new ContractEntity();
+                employeeEntity.setContract(contract);
+            }
+            if (employeeDTO.getStartContractDate() != null && !employeeDTO.getStartContractDate().trim().isEmpty()) {
+                contract.setStartDate(DateFormatter.parseVietnamese(employeeDTO.getStartContractDate()));
+            }
+            if (employeeDTO.getEndContractDate() != null && !employeeDTO.getEndContractDate().trim().isEmpty()) {
+                contract.setEndDate(DateFormatter.parseVietnamese(employeeDTO.getEndContractDate()));
+            }
+        }
+
+        // Handle basic salary
+        if (employeeDTO.getBasicSalary() != null) {
+            ContractEntity contract = employeeEntity.getContract();
+            if (contract == null) {
+                contract = new ContractEntity();
+                employeeEntity.setContract(contract);
+            }
+            contract.setBasicSalary(employeeDTO.getBasicSalary());
+        }
+    }
+
     public EmployeeHomeAdminDTO convertToHomeAdminDTO(EmployeeEntity employeeEntity) {
         EmployeeHomeAdminDTO employeeHomeAdminDTO = modelMapper.map(employeeEntity, EmployeeHomeAdminDTO.class);
         employeeHomeAdminDTO.setDepartment(employeeEntity.getDepartment().getName());
