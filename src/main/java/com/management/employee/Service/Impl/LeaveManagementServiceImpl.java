@@ -4,12 +4,14 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 
 import com.management.employee.Converter.LeaveManagementConverter;
 import com.management.employee.Entity.EmployeeAccountEntity;
 import com.management.employee.Entity.EmployeeEntity;
 import com.management.employee.Entity.LeaveManagementEntity;
+import com.management.employee.Entity.ManagerDepartmentEntity;
 import com.management.employee.Repository.EmployeeRepository;
 import com.management.employee.Repository.LeaveManagementRepository;
 import com.management.employee.Service.LeaveManagementService;
@@ -28,6 +30,9 @@ public class LeaveManagementServiceImpl implements LeaveManagementService {
     @Autowired
     private LeaveManagementConverter leaveManagementConverter;
 
+    @Autowired
+    private SimpMessagingTemplate simpMessagingTemplate;
+
     @Override
     public void createLeave(LeaveManagementDTO leaveManagementDTO, Integer employeeId) {
         EmployeeEntity employeeEntity = employeeRepository.findById(employeeId)
@@ -37,10 +42,51 @@ public class LeaveManagementServiceImpl implements LeaveManagementService {
                 .startDate(DateFormatter.parseVietnamese(leaveManagementDTO.getStartDate()))
                 .endDate(DateFormatter.parseVietnamese(leaveManagementDTO.getEndDate()))
                 .reason(leaveManagementDTO.getReason())
-                .approvalStatus(leaveManagementDTO.getApprovalStatus())
+                .approvalStatus("PENDING")
                 .employee(employeeEntity)
                 .build();
         leaveManagementRepository.save(leaveManagementEntity);
+
+        // Xác định người cần gửi thông báo WebSocket (supervisor) dựa theo Role
+        String role = employeeEntity.getEmployeeAccount().getRole().toUpperCase();
+        Integer departmentId = employeeEntity.getDepartment().getId();
+        List<Integer> recipientIds = new ArrayList<>();
+
+        switch (role) {
+            case "STAFF": {
+                // Nhân viên -> Gửi cho Trưởng phòng (LEAD) của phòng đó
+                List<EmployeeEntity> leads = employeeRepository
+                        .findByDepartment_IdAndEmployeeAccount_Role(departmentId, "LEAD");
+                for (EmployeeEntity lead : leads) {
+                    recipientIds.add(lead.getId());
+                }
+                break;
+            }
+            case "LEAD": {
+                // Trưởng phòng -> Gửi cho Quản lý (MANAGER) của phòng đó
+                ManagerDepartmentEntity managerDept = employeeEntity.getDepartment().getManagerDepartment();
+                if (managerDept != null && managerDept.getEmployee() != null) {
+                    recipientIds.add(managerDept.getEmployee().getId());
+                }
+                break;
+            }
+            case "MANAGER": {
+                // Quản lý -> Gửi cho ADMIN
+                List<EmployeeEntity> admins = employeeRepository.findByEmployeeAccount_Role("ADMIN");
+                for (EmployeeEntity admin : admins) {
+                    recipientIds.add(admin.getId());
+                }
+                break;
+            }
+        }
+
+        // Gửi thông báo đến những người quản lý tương ứng
+        if (!recipientIds.isEmpty()) {
+            LeaveManagementDTO notifyDTO = leaveManagementConverter.toDTO(leaveManagementEntity);
+            for (Integer recipientId : recipientIds) {
+                simpMessagingTemplate.convertAndSend("/topic/leaves/" + recipientId, notifyDTO);
+            }
+        }
     }
 
     @Override

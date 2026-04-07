@@ -35,7 +35,7 @@ public class LeaveManagementController {
     }
 
     // Duyệt đơn xin nghỉ
-    @PostMapping("/update-leave")
+    @PatchMapping("/update-leave")
     public ResponseEntity<?> updateLeave(@RequestParam(name = "leaveId") Integer leaveId) {
         try {
             leaveManagementService.updateLeave(leaveId);

@@ -19,4 +19,6 @@ public interface EmployeeRepository extends JpaRepository<EmployeeEntity, Intege
             String excludedJobName);
 
     List<EmployeeEntity> findByDepartment_IdAndIdNot(Integer departmentId, Integer leadId);
+
+    List<EmployeeEntity> findByDepartment_IdAndEmployeeAccount_Role(Integer departmentId, String role);
 }
