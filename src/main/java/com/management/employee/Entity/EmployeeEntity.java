@@ -115,4 +115,10 @@ public class EmployeeEntity {
                         CascadeType.MERGE }, orphanRemoval = true)
         @JsonIgnore
         private List<ManagerDepartmentEntity> managerDepartmentEntities = new ArrayList<>();
+
+        // Tin tức
+        @OneToMany(mappedBy = "admin", fetch = FetchType.LAZY, cascade = { CascadeType.PERSIST,
+                        CascadeType.MERGE }, orphanRemoval = true)
+        @JsonIgnore
+        private List<NewsEntity> newsEntities = new ArrayList<>();
 }

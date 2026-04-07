@@ -7,23 +7,15 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import com.management.employee.Utils.DateFormatter;
-import com.management.employee.Repository.*;
 import com.management.employee.model.EducationLevelDTO;
 import com.management.employee.model.EmployeeDTO;
 import com.management.employee.model.EmployeeDependentsDTO;
 import com.management.employee.model.EmployeeHomeAdminDTO;
-import com.management.employee.model.EmployeeSignUpDTO;
 
 @Component
 public class EmployeeConverter {
     @Autowired
     private ModelMapper modelMapper;
-
-    @Autowired
-    private DepartmentRepository DepartmentRepository;
-
-    @Autowired
-    private JobRepository JobRepository;
 
     public EmployeeDTO convertToDTO(EmployeeEntity employeeEntity) {
         EmployeeDTO employeeDTO = modelMapper.map(employeeEntity, EmployeeDTO.class);
@@ -43,31 +35,43 @@ public class EmployeeConverter {
                         : null);
 
         List<EducationLevelEntity> educationLevels = employeeEntity.getEducationLevels();
-        List<EducationLevelDTO> educationLevelList = new ArrayList<>();
-        for (EducationLevelEntity educationLevel : educationLevels) {
-            EducationLevelDTO educationLevelDTO = new EducationLevelDTO(educationLevel.getInstitution(),
-                    educationLevel.getMajor(), educationLevel.getQualification());
-            educationLevelList.add(educationLevelDTO);
+        if(educationLevels != null) {
+            List<EducationLevelDTO> educationLevelList = new ArrayList<>();
+            for (EducationLevelEntity educationLevel : educationLevels) {
+                EducationLevelDTO educationLevelDTO = new EducationLevelDTO(educationLevel.getInstitution(),
+                        educationLevel.getMajor(), educationLevel.getQualification());
+                educationLevelList.add(educationLevelDTO);
+            }
+            employeeDTO.setEducationLevelList(educationLevelList);
         }
-        employeeDTO.setEducationLevelList(educationLevelList);
 
         List<EmployeeDependentsEntity> dependents = employeeEntity.getEmployeeDependents();
-        List<EmployeeDependentsDTO> dependentsList = new ArrayList<>();
-        for (EmployeeDependentsEntity dependent : dependents) {
-            EmployeeDependentsDTO dependentDTO = new EmployeeDependentsDTO(dependent.getName(),
-                    dependent.getRelationship(), dependent.getBirthday() != null
-                            ? DateFormatter.formatToVietnamese(dependent.getBirthday())
-                            : null);
-            dependentsList.add(dependentDTO);
+        if(dependents != null) {
+            List<EmployeeDependentsDTO> dependentsList = new ArrayList<>();
+            for (EmployeeDependentsEntity dependent : dependents) {
+                EmployeeDependentsDTO dependentDTO = new EmployeeDependentsDTO(dependent.getName(),
+                        dependent.getRelationship(), dependent.getBirthday() != null
+                                ? DateFormatter.formatToVietnamese(dependent.getBirthday())
+                                : null,
+                        dependent.getDeductionStartDate() != null
+                                ? DateFormatter.formatToVietnamese(dependent.getDeductionStartDate())
+                                : null,
+                        dependent.getDeductionEndDate() != null
+                                ? DateFormatter.formatToVietnamese(dependent.getDeductionEndDate())
+                                : null);
+                dependentsList.add(dependentDTO);
+            }
+            employeeDTO.setDependentsList(dependentsList);
         }
-        employeeDTO.setDependentsList(dependentsList);
-
+        
         List<InsuranceEntity> insurances = employeeEntity.getInsurances();
-        List<String> insuranceNames = new ArrayList<>();
-        for (InsuranceEntity insurance : insurances) {
-            insuranceNames.add(insurance.getInsuranceName());
+        if(insurances != null) {
+            List<String> insuranceNames = new ArrayList<>();
+            for (InsuranceEntity insurance : insurances) {
+                insuranceNames.add(insurance.getInsuranceName());
+            }
+            employeeDTO.setInsurances(insuranceNames);
         }
-        employeeDTO.setInsurances(insuranceNames);
         return employeeDTO;
     }
 
@@ -126,28 +130,5 @@ public class EmployeeConverter {
                 employeeEntity.getEmployeeAccount().getStatus().equalsIgnoreCase("ONLINE") ? "Online" : "Offline");
         return employeeHomeAdminDTO;
     }
-
-//     public EmployeeEntity convertToEntity(EmployeeSignUpDTO employeeSignUpDTO) throws Exception  {
-//         EmployeeEntity employeeEntity = modelMapper.map(employeeSignUpDTO, EmployeeEntity.class);
-
-//         DepartmentEntity departmentEntity = DepartmentRepository.findByName(employeeSignUpDTO.getDepartment());
-//         if (departmentEntity == null) {
-//                 throw new Exception("Department not found: " + employeeSignUpDTO.getDepartment());
-//         }
-//         employeeEntity.setDepartment(departmentEntity);
-
-//         JobEntity jobEntity = JobRepository.findByJobName(employeeSignUpDTO.getJob());
-//         if (jobEntity == null) {
-//                 throw new Exception("Job not found: " + employeeSignUpDTO.getJob());
-//         }
-//         employeeEntity.setJob(jobEntity);
-
-//         // Parse Vietnamese date format if provided
-//         if (employeeSignUpDTO.getBirthday() != null) {
-//             employeeEntity.setBirthday(DateFormatter.parseVietnamese(employeeSignUpDTO.getBirthday()));
-//         }
-
-//         return employeeEntity;
-//     }
 
 }

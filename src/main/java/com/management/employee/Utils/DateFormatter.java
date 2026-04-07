@@ -30,10 +30,9 @@ public class DateFormatter {
             return null;
         }
         String[] arr = dateString.split("/");
-        String date = String.format("%02d", Integer.parseInt(arr[0])) + "/" 
-            + String.format("%02d", Integer.parseInt(arr[1])) + "/" 
-            + arr[2];
-        System.out.println(date);
+        String date = String.format("%02d", Integer.parseInt(arr[0])) + "/"
+                + String.format("%02d", Integer.parseInt(arr[1])) + "/"
+                + arr[2];
         return LocalDate.parse(date, VIETNAMESE_DATE_FORMAT);
     }
 

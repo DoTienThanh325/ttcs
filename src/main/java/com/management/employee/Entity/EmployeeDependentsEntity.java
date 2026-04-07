@@ -11,6 +11,8 @@ import java.time.LocalDate;
 @Entity
 @Builder
 @Table(name = "employee_dependents")
+@NoArgsConstructor
+@AllArgsConstructor
 public class EmployeeDependentsEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

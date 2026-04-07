@@ -8,9 +8,6 @@ import com.management.employee.Utils.DateFormatter;
 import com.management.employee.model.EmployeeDependentsDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Service
@@ -20,11 +17,11 @@ public class DependentServiceImpl implements DependentService {
 
     @Override
     public void addDependent(Integer employeeId, List<EmployeeDependentsDTO> dependentDTOs) {
-        EmployeeEntity employee = employeeRepository.findById(employeeId).orElseThrow(() -> new RuntimeException("Không tìm thấy nhân viên với ID: " + employeeId));
+        EmployeeEntity employee = employeeRepository.findById(employeeId).orElseThrow(() -> new RuntimeException("Employee not found with ID: " + employeeId));
         List<EmployeeDependentsEntity> dependents = employee.getEmployeeDependents();
 
         if(dependentDTOs == null || dependentDTOs.isEmpty()) {
-            throw new RuntimeException("Danh sách người phụ thuộc không được để trống");
+            throw new RuntimeException("Dependent list must not be empty");
         }
 
         for (EmployeeDependentsDTO dependentDTO : dependentDTOs) {
@@ -37,7 +34,7 @@ public class DependentServiceImpl implements DependentService {
 
             dependents.add(dependent);
         }
-
+        employee.setEmployeeDependents(dependents);
         employeeRepository.save(employee);
     }
 }

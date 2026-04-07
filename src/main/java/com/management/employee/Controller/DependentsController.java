@@ -3,12 +3,10 @@ package com.management.employee.Controller;
 import com.management.employee.Entity.EmployeeAccountEntity;
 import com.management.employee.Service.DependentService;
 import com.management.employee.model.EmployeeDependentsDTO;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,21 +21,17 @@ public class DependentsController {
     DependentService dependentService;
 
     @PostMapping("/add")
-    public ResponseEntity<?> addDependent(@RequestBody List<EmployeeDependentsDTO> dependents) {
+    public ResponseEntity<?> addDependent(@AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity, @RequestBody List<EmployeeDependentsDTO> dependents) {
         try {
-            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-
-            if (authentication == null || !authentication.isAuthenticated()) {
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                        .body("Người dùng chưa được xác thực");
+            if (employeeAccountEntity == null) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User is not authenticated");
             }
-
-            EmployeeAccountEntity employeeAccount = (EmployeeAccountEntity) authentication.getPrincipal();
-            Integer employeeId = employeeAccount.getId();
+            
+            Integer employeeId = employeeAccountEntity.getEmployee().getId();
 
             dependentService.addDependent(employeeId, dependents);
 
-            return ResponseEntity.ok("Thêm người phụ thuộc thành công");
+            return ResponseEntity.ok("Dependent added successfully");
 
         } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());

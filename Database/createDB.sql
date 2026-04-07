@@ -18,6 +18,7 @@ DROP TABLE IF EXISTS education_level CASCADE;
 DROP TABLE IF EXISTS job CASCADE;
 DROP TABLE IF EXISTS department CASCADE;
 DROP TABLE IF EXISTS manager_department CASCADE;
+DROP TABLE IF EXISTS news CASCADE;
 -- ========================
 -- TABLE: department
 -- ========================
@@ -63,7 +64,7 @@ CREATE TABLE employee (
 
 CREATE TABLE manager_department (
 	id SERIAL PRIMARY KEY,
-	employee_id INTEGER NOT NULL, -- chỉ các giám đốc bộ phận
+	manager_id INTEGER NOT NULL, -- chỉ các giám đốc bộ phận
 	department_id INTEGER UNIQUE NOT NULL,
 	
 	CONSTRAINT fk_manager_department
@@ -72,7 +73,7 @@ CREATE TABLE manager_department (
         ON DELETE CASCADE,
 
     CONSTRAINT fk_manager_department_employee
-        FOREIGN KEY (employee_id)
+        FOREIGN KEY (manager_id)
         REFERENCES employee(id)
         ON DELETE CASCADE
 	
@@ -286,3 +287,16 @@ CREATE TABLE task_assignment (
     CONSTRAINT unique_task_employee UNIQUE (task_id, staff_id)
 );
 
+create table news (
+	id SERIAL PRIMARY KEY,
+	admin_id INTEGER NOT NULL,
+	title VARCHAR(255),
+	content TEXT,
+	created_date DATE NOT NULL DEFAULT CURRENT_DATE,
+	image_url TEXT,
+
+	CONSTRAINT fk_news_employee
+		FOREIGN KEY (admin_id)
+		REFERENCES employee(id)
+		ON DELETE CASCADE
+);

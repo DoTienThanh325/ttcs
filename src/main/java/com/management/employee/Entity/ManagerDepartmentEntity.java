@@ -19,7 +19,7 @@ public class ManagerDepartmentEntity {
     private DepartmentEntity department;
 
     @ManyToOne
-    @JoinColumn(name = "employee_id", nullable = false)
+    @JoinColumn(name = "manager_id", nullable = false)
     @JsonIgnore
     private EmployeeEntity employee;
 }

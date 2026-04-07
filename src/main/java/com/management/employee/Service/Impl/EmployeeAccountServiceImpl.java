@@ -1,26 +1,25 @@
 package com.management.employee.Service.Impl;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.Date;
 import java.util.Map;
 import java.util.Optional;
 
-import ch.qos.logback.core.util.StringUtil;
 import com.management.employee.Converter.EmployeeConverter;
-import com.management.employee.Entity.EmployeeEntity;
-import com.management.employee.model.EmployeeDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.management.employee.Entity.DepartmentEntity;
 import com.management.employee.Entity.EmployeeAccountEntity;
+import com.management.employee.Entity.JobEntity;
+import com.management.employee.Repository.DepartmentRepository;
 import com.management.employee.Repository.EmployeeAccountRepository;
+import com.management.employee.Repository.JobRepository;
 import com.management.employee.Service.EmployeeAccountService;
 import com.management.employee.Utils.*;
 import com.management.employee.model.EmployeeSignUpDTO;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 import lombok.RequiredArgsConstructor;
 
@@ -30,10 +29,19 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
     @Autowired
     EmployeeConverter employeeConverter;
 
+    @Autowired
+    private JobRepository jobRepository;
+
+    @Autowired
+    private DepartmentRepository departmentRepository;
+
     private final EmployeeAccountRepository employeeAccountRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final JwtTokenUtil jwtTokenUtil;
+
+    @Autowired
+    private SimpMessagingTemplate simpMessagingTemplate;
 
     @Override
     public String login(String username, String password) throws Exception {
@@ -48,7 +56,18 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
         }
         UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(username,
                 password, employeeAccount.getAuthorities());
-
+        employeeAccount.setStatus("ONLINE");
+        employeeAccountRepository.save(employeeAccount);
+        
+        if (employeeAccount.getEmployee() != null) {
+            try {
+                simpMessagingTemplate.convertAndSend("/topic/online-employees", 
+                    employeeConverter.convertToHomeAdminDTO(employeeAccount.getEmployee()));
+            } catch (Exception e) {
+                System.err.println("Websocket error: " + e.getMessage());
+            }
+        }
+        
         authenticationManager.authenticate(authenticationToken);
         return jwtTokenUtil.generateToken(employeeAccount);
     }
@@ -59,14 +78,14 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
         String fullName = employeeSignUpDTO.getName();
         // 2. Chặn đứng ngay lập tức nếu tên bị bỏ trống (Null hoặc chỉ có khoảng trắng)
         if (fullName == null || fullName.trim().isEmpty()) {
-            throw new IllegalArgumentException("Tên nhân viên không được để trống!");
+            throw new IllegalArgumentException("Employee name must not be empty!");
         }
         // 3. Xóa dấu tiếng Việt
         String rawName = StringUtils.removeAccents(fullName);
         System.out.println(rawName);
         // 4. Đảm bảo hàm removeAccents không trả về kết quả lỗi
         if (rawName == null) {
-            throw new RuntimeException("Đã xảy ra lỗi khi xử lý tên tiếng Việt!");
+            throw new RuntimeException("An error occurred while processing the employee name!");
         }
         // 5. Tạo username (Lúc này rawName chắc chắn có dữ liệu, sẽ không bao giờ văng
         // lỗi)
@@ -97,8 +116,16 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
         String password = String.format("%02d", Integer.parseInt(arr[0])) + String.format("%02d", Integer.parseInt(arr[1])) + arr[2];
         String encodedPassword = passwordEncoder.encode(password);
 
-        String job = employeeSignUpDTO.getJob() != null ? employeeSignUpDTO.getJob().trim() : "";
-        String department = employeeSignUpDTO.getDepartment() != null ? employeeSignUpDTO.getDepartment().trim() : "";
+        JobEntity jobEntity = jobRepository.findById(employeeSignUpDTO.getJobId()).orElseThrow(
+                () -> new RuntimeException("Job not found with ID: " + employeeSignUpDTO.getJobId()));
+
+        DepartmentEntity departmentEntity = departmentRepository.findById(employeeSignUpDTO.getDepartmentId())
+                .orElseThrow(
+                        () -> new RuntimeException("Deparment not found with ID: " + employeeSignUpDTO
+                                .getDepartmentId()));
+
+        String job = jobEntity != null ? jobEntity.getJobName().trim() : "";
+        String department = departmentEntity != null ? departmentEntity.getName().trim() : "";
         String role = "STAFF";
 
         String deptLower = department.toLowerCase();
@@ -126,60 +153,36 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
     public void changeAvatar(Integer employeeId, String avatarUrl){
         EmployeeAccountEntity employeeAccount = employeeAccountRepository.findById(employeeId).orElse(null);
         if (employeeAccount == null) {
-            throw new RuntimeException("Không tìm thấy tài khoản nhân viên với ID: " + employeeId);
+            throw new RuntimeException("Employee account not found with ID: " + employeeId);
         }
         else if (avatarUrl == null || avatarUrl.trim().isEmpty()) {
-            throw new IllegalArgumentException("URL ảnh đại diện không được để trống!");
+            throw new IllegalArgumentException("Avatar URL must not be empty!");
         }
-        EmployeeAccountEntity.builder().avatarUrl(avatarUrl).build();
-        employeeAccountRepository.save(employeeAccount);
-    }
-
-    @Override
-    public EmployeeDTO viewProfile(Integer employeeId) {
-        EmployeeAccountEntity employeeAccount = employeeAccountRepository.findById(employeeId).orElse(null);
-        if (employeeAccount == null) {
-            throw new RuntimeException("Không tìm thấy tài khoản nhân viên với ID: " + employeeId);
-        }
-        EmployeeEntity employee = employeeAccount.getEmployee();
-        if (employee == null) {
-            throw new RuntimeException("Không tìm thấy thông tin nhân viên cho tài khoản ID: " + employeeId);
-        }
-        return employeeConverter.convertToDTO(employee);
-    }
-
-    @Override
-    public void updateInfo(Integer employeeId, EmployeeDTO employeeDTO) {
-        EmployeeAccountEntity employeeAccount = employeeAccountRepository.findById(employeeId).orElseThrow(() -> new RuntimeException("Không tìm thấy tài khoản nhân viên với ID: " + employeeId));
-        EmployeeEntity employee = employeeAccount.getEmployee();
-
-        employeeConverter.convertToEntity(employeeDTO, employee);
-
-        employeeAccount.setEmployee(employee);
+        employeeAccount.setAvatarUrl(avatarUrl);;
         employeeAccountRepository.save(employeeAccount);
     }
 
     @Override
     public void changePassword(Integer employeeId, Map<String, String> request) {
-        EmployeeAccountEntity employeeAccount = employeeAccountRepository.findById(employeeId).orElseThrow(() -> new RuntimeException("Không tìm thấy tài khoản nhân viênvới ID: " + employeeId));
+        EmployeeAccountEntity employeeAccount = employeeAccountRepository.findById(employeeId).orElseThrow(() -> new RuntimeException("Employee account not found with ID: " + employeeId));
 
         String currentPassword = request.get("currentPassword");
         String newPassword = request.get("newPassword");
 
         if (currentPassword == null || currentPassword.trim().isEmpty()) {
-            throw new IllegalArgumentException("Mật khẩu hiện tại không được để trống!");
+            throw new IllegalArgumentException("Current password must not be empty!");
         }
 
         if (newPassword == null || newPassword.trim().isEmpty()) {
-            throw new IllegalArgumentException("Mật khẩu mới không được để trống!");
+            throw new IllegalArgumentException("New password must not be empty!");
         }
 
         if (!passwordEncoder.matches(currentPassword, employeeAccount.getPassword())) {
-            throw new RuntimeException("Mật khẩu hiện tại không đúng!");
+            throw new RuntimeException("Current password is incorrect!");
         }
 
         String encodedNewPassword = passwordEncoder.encode(newPassword);
-        EmployeeAccountEntity.builder().password(encodedNewPassword).build();
+        employeeAccount.setPassword(encodedNewPassword);
         employeeAccountRepository.save(employeeAccount);
     }
 }

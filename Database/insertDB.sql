@@ -180,7 +180,7 @@ INSERT INTO employee_account (employee_id, username, password, role, status) VAL
 -- ==========================================
 -- 5. PHÂN QUẢN LÝ CHO GIÁM ĐỐC BỘ PHẬN (MANAGER_DEPARTMENT)
 -- ==========================================
-INSERT INTO manager_department (employee_id, department_id) VALUES
+INSERT INTO manager_department (manager_id, department_id) VALUES
 (3, 3), -- CTO (id 3) quản lý Phòng Phát triển phần mềm (id 3)
 (3, 4), -- CTO (id 3) quản lý Phòng IT Support (id 4)
 (4, 5), -- CFO (id 4) quản lý Phòng Kế toán (id 5)

@@ -3,8 +3,7 @@ package com.management.employee.model;
 import lombok.*;
 import java.util.*;
 
-@Getter
-@Setter
+@Data
 public class EmployeeDTO {
     private String name;
     private String birthday;

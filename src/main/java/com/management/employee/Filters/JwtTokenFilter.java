@@ -42,13 +42,19 @@ public class JwtTokenFilter extends OncePerRequestFilter {
             final String authHeader = request.getHeader("Authorization");
             System.out.println("1. Header lấy được từ Postman: " + authHeader); // DEBUG
 
-            if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            String token = null;
+            if (authHeader != null && authHeader.startsWith("Bearer ")) {
+                token = authHeader.substring(7);
+            } else if (request.getServletPath().startsWith("/ws") && request.getParameter("token") != null) {
+                token = request.getParameter("token");
+                System.out.println("1. Token lấy từ URL parameter (WebSocket): " + token);
+            }
+
+            if (token == null) {
                 System.out.println("-> BỊ CHẶN: Header trống hoặc không có chữ Bearer"); // DEBUG
                 response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
                 return;
             }
-
-            final String token = authHeader.substring(7);
             final String username = jwtTokenUtil.extractUsername(token);
             System.out.println("2. Username giải mã được: " + username); // DEBUG
 
@@ -76,6 +82,9 @@ public class JwtTokenFilter extends OncePerRequestFilter {
     }
 
     private boolean isBypassToken(@NonNull HttpServletRequest request) {
+        if (request.getMethod().equalsIgnoreCase("OPTIONS")) {
+            return true; // Cho phép đi qua tất cả các CORS Preflight Requests
+        }
         final List<Pair<String, String>> bypassTokens = Arrays.asList(
                 Pair.of("/home", "GET"),
                 Pair.of("/employee-accounts/login", "POST"));

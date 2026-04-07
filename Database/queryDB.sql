@@ -14,3 +14,4 @@ select * from reward_discipline;
 select * from task;
 select * from task_assignment;
 select * from timesheet_management;
+select * from news;

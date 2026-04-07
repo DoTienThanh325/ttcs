@@ -5,9 +5,15 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
+import java.util.*;
+
 @Getter
 @Setter
 @Entity
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 @Table(name = "task")
 public class TaskEntity {
     @Id
@@ -21,10 +27,10 @@ public class TaskEntity {
     private String description;
 
     @Column(name = "created_date", nullable = false)
-    private String createdDate;
+    private LocalDate createdDate;
 
     @Column(name = "due_date")
-    private String dueDate;
+    private LocalDate dueDate;
 
     @Column(name = "priority", nullable = false)
     private String priority;
@@ -40,5 +46,5 @@ public class TaskEntity {
     @OneToMany(mappedBy = "task", fetch = FetchType.LAZY, cascade = { CascadeType.PERSIST,
             CascadeType.MERGE }, orphanRemoval = true)
     @JsonIgnore
-    private java.util.List<TaskAssignmentEntity> taskAssignments;
+    private List<TaskAssignmentEntity> taskAssignments;
 }

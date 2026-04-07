@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.*;
 import lombok.*;
-import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -16,7 +15,7 @@ public class PayrollEntity {
     private Integer id;
 
     @Column(name = "month", nullable = false)
-    private LocalDate month;
+    private String month;
 
     @Column(name = "salary", nullable = false)
     private Double salary;

@@ -8,6 +8,9 @@ import java.time.LocalDate;
 
 @Getter
 @Setter
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 @Entity
 @Table(name = "task_assignment")
 public class TaskAssignmentEntity {
@@ -23,6 +26,9 @@ public class TaskAssignmentEntity {
 
     @Column(name = "completed_date")
     private LocalDate completedDate;
+
+    @Column(name = "submit_url")
+    private String submitUrl;
 
     @ManyToOne
     @JoinColumn(name = "staff_id", nullable = false)

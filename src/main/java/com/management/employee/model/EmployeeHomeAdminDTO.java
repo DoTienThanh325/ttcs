@@ -1,11 +1,10 @@
 package com.management.employee.model;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 
-@Setter
-@Getter
+@Data
 public class EmployeeHomeAdminDTO {
+    private Integer id;
     private String name;
     private String phoneNumber;
     private String address;
