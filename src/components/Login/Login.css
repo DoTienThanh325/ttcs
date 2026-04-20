@@ -1,0 +1,6 @@
+/* ===== Login ===== */
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.animate-spin { animation: spin 1s linear infinite; }
+
+/* Inherit global form styles — only overrides/additions here */
+.alert.alert-error { margin-bottom: 18px; border-radius: var(--radius-sm); border-left: 4px solid var(--danger); }

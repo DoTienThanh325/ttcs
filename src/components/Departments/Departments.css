@@ -1,0 +1,370 @@
+/* ===== Departments Page ===== */
+.dept-page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.dept-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dept-title svg {
+  color: var(--primary);
+}
+
+.dept-header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Department accordion */
+.dept-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.dept-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.dept-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-align: left;
+  transition: var(--transition);
+}
+
+.dept-toggle-btn:hover {
+  background: #f8fafc;
+}
+
+.dept-toggle-btn .dept-toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dept-toggle-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dept-count-badge {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.dept-chevron {
+  color: var(--text-muted);
+  transition: transform .25s ease;
+}
+
+.dept-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* Employee table inside dept */
+.dept-table-wrap {
+  border-top: 1px solid var(--border);
+  animation: fadeIn .2s ease;
+}
+
+/* Employee modal (kept for Departments.jsx) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 27, 75, .45);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn .2s ease;
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 560px;
+  position: relative;
+  padding: 0;
+  animation: slideInRight .25s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: var(--transition);
+  z-index: 2;
+}
+
+.modal-close:hover {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.modal-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.modal-avatar-wrap {
+  position: relative;
+}
+
+.modal-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary-light);
+}
+
+.modal-online-dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 13px;
+  height: 13px;
+  background: var(--success);
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+.modal-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.modal-body {
+  padding: 20px 24px 24px;
+}
+
+.info-group {
+  margin-bottom: 16px;
+}
+
+.info-group h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.modal-info-icon {
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.modal-info-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.modal-info-value {
+  font-size: 14px;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-online {
+  background: var(--success-light);
+  color: #065f46;
+}
+
+.status-offline {
+  background: #f1f5f9;
+  color: var(--text-muted);
+}
+
+.icon-spacing-xs {
+  margin-right: 2px;
+}
+
+/* Employee cell inside table */
+.emp-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-wrapper {
+  position: relative;
+}
+
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-table {
+  width: 38px;
+  height: 38px;
+}
+
+.online-indicator {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--success);
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+.emp-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.emp-email {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.job-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.job-dept {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.status-badge-online {
+  background: var(--success-light);
+  color: #065f46;
+}
+
+.status-badge-offline {
+  background: #f1f5f9;
+  color: var(--text-muted);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+/* Create form pages */
+.form-page {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-page-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 20px;
+  padding: 0;
+  transition: var(--transition);
+}
+
+.form-page-back:hover {
+  color: var(--text-main);
+}
+
+.form-page-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.form-column-group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-help-text {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  line-height: 1.4;
+}

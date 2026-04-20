@@ -1,0 +1,51 @@
+/* ===== Leave Management Page ===== */
+.leave-page {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.leave-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.leave-title svg {
+  color: var(--primary);
+}
+
+/* Status badges */
+.leave-status-pending {
+  background: var(--warning-light);
+  color: #92400e;
+}
+
+.leave-status-approved {
+  background: var(--success-light);
+  color: #065f46;
+}
+
+.leave-status-rejected {
+  background: var(--danger-light);
+  color: #b91c1c;
+}
+
+/* Leave form */
+.leave-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.leave-form-row {
+  display: flex;
+  gap: 20px;
+}
+
+.leave-form-row>div {
+  flex: 1;
+}
