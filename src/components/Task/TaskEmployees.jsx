@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import './TaskEmployees.css';
 
 const TaskAssignees = () => {
     // Lấy taskId từ URL
@@ -10,6 +9,16 @@ const TaskAssignees = () => {
 
     const [assignees, setAssignees] = useState([]);
     const [loading, setLoading] = useState(true);
+
+    // Function lấy class theo status
+    const getStatusClass = (status) => {
+        if (!status) return 'task-status-badge task-status-pending';
+        const lower = status.toLowerCase();
+        if (lower === 'completed' || lower === 'hoàn thành') return 'task-status-badge task-status-completed';
+        if (lower === 'in_progress' || lower === 'đang thực hiện') return 'task-status-badge task-status-in-progress';
+        if (lower === 'pending' || lower === 'chờ xử lý') return 'task-status-badge task-status-pending';
+        return 'task-status-badge task-status-pending';
+    };
 
     useEffect(() => {
         const fetchAssignees = async () => {
@@ -48,7 +57,7 @@ const TaskAssignees = () => {
                 <ArrowLeft size={16} /> Quay lại danh sách
             </button>
 
-            <h2 className="task-emp-title">Danh sách người thực hiện (Task ID: {taskId})</h2>
+            <h2 className="task-emp-title">Danh sách người thực hiện</h2>
 
             <table className="task-emp-table">
                 <thead>
@@ -69,7 +78,7 @@ const TaskAssignees = () => {
                             <td>{emp.departmentName}</td>
                             <td>{emp.assignedDate}</td>
                             <td>
-                                <span>{emp.personalStatus}</span>
+                                <span className={getStatusClass(emp.personalStatus)}>{emp.personalStatus}</span>
                             </td>
                             <td>{emp.submitUrl ? emp.submitUrl : "Chưa nộp"}</td>
                         </tr>

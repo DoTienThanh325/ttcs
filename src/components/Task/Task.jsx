@@ -3,7 +3,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Client } from '@stomp/stompjs';
 import SockJS from 'sockjs-client/dist/sockjs.min.js';
-import './Task.css';
 
 // --- COMPONENT 1: Thẻ hiển thị tóm tắt ngoài danh sách ---
 const TaskCard = ({ task, isCreatedByMe, onSelect, onDelete }) => {
@@ -49,6 +48,19 @@ const TaskDetailView = ({ task, isCreatedByMe, onBack }) => {
     const [submitUrl, setSubmitUrl] = useState(task.submitUrl || '');
     console.log(task);
     const [isSubmitting, setIsSubmitting] = useState(false);
+
+    // Function lấy class theo status
+    const getStatusClass = (status) => {
+        if (!status) return 'task-status-badge task-status-pending';
+        const lower = status.toLowerCase();
+        if (lower === 'completed' || lower === 'hoàn thành') return 'task-status-badge task-status-completed';
+        if (lower === 'in_progress' || lower === 'đang thực hiện') return 'task-status-badge task-status-in-progress';
+        if (lower === 'pending' || lower === 'chờ xử lý') return 'task-status-badge task-status-pending';
+        return 'task-status-badge task-status-pending';
+    };
+
+    // Kiểm tra xem task có đang chờ phê duyệt không
+    const isTaskPending = task.status && task.status.toLowerCase().includes('pending');
 
     // Xử lý khi ấn xác nhận nộp bài
     const handleConfirmSubmit = async () => {
@@ -97,7 +109,7 @@ const TaskDetailView = ({ task, isCreatedByMe, onBack }) => {
                     <p><strong>Độ ưu tiên:</strong> <span className="badge badge-info">{task.priority}</span></p>
                     <p><strong>Trạng thái:</strong> <span className="badge badge-muted">{task.status}</span></p>
                     {!isCreatedByMe && (
-                        <p><strong>Trạng thái cá nhân:</strong> {task.personalStatus || 'Chưa cập nhật'}</p>
+                        <p><strong>Trạng thái cá nhân:</strong> <span className={getStatusClass(task.personalStatus)}>{task.personalStatus || 'Chưa cập nhật'}</span></p>
                     )}
                     {task.submitUrl && (
                         <p><strong>Link nộp bài hiện tại:</strong> <a href={task.submitUrl} target="_blank" rel="noreferrer" className="task-submit-link">{task.submitUrl}</a></p>
@@ -109,8 +121,11 @@ const TaskDetailView = ({ task, isCreatedByMe, onBack }) => {
                         <div className="task-submit-area">
                             {!showSubmitForm ? (
                                 <button className="btn btn-success btn-submit-task"
-                                    onClick={() => setShowSubmitForm(true)} value={task.id}>
-                                    {submitUrl ? '✏️ Cập nhật link nộp bài' : '📤 Nộp bài'}
+                                    onClick={() => setShowSubmitForm(true)}
+                                    disabled={isTaskPending}
+                                    value={task.id}
+                                    title={isTaskPending ? 'Không thể nộp bài khi task đang chờ phê duyệt' : ''}>
+                                    {isTaskPending ? '🔒 Đang chờ phê duyệt' : (submitUrl ? '✏️ Cập nhật link nộp bài' : '📤 Nộp bài')}
                                 </button>
                             ) : (
                                 <div className="form-column-group">

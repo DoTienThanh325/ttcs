@@ -1,11 +1,9 @@
-/* eslint-disable no-unused-vars */
 import React, { useEffect } from 'react';
-import { useNavigate, Link, Outlet } from 'react-router-dom';
+import { useNavigate, NavLink, Outlet } from 'react-router-dom';
 import {
     Home as HomeIcon, Users, Building2, CheckSquare,
     FileText, DollarSign, UserCircle, LogOut
 } from 'lucide-react';
-import './Home.css';
 
 const Home = () => {
     const navigate = useNavigate();
@@ -49,31 +47,31 @@ const Home = () => {
                 </div>
 
                 <nav className="sidebar-nav">
-                    <Link to="/home" className="sidebar-link">
+                    <NavLink to="/home" end className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}`}>
                         <HomeIcon size={17} /> Trang chủ
-                    </Link>
+                    </NavLink>
                     {
-                        role === 'admin' && <Link to="/home/employees-online" className="sidebar-link">
+                        role === 'admin' && <NavLink to="/home/employees-online" className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}`}>
                             <Users size={17} /> Nhân viên
-                        </Link>
+                        </NavLink>
                     }
                     {
-                        role !== 'staff' && <Link to="/home/departments" className="sidebar-link">
+                        role !== 'staff' && <NavLink to="/home/departments" className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}`}>
                             <Building2 size={17} /> Phòng ban
-                        </Link>
+                        </NavLink>
                     }
-                    <Link to="/home/task" className="sidebar-link">
+                    <NavLink to="/home/task" className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}`}>
                         <CheckSquare size={17} /> Công việc
-                    </Link>
-                    <Link to="/home/leave-management" className="sidebar-link">
+                    </NavLink>
+                    <NavLink to="/home/leave-management" className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}`}>
                         <FileText size={17} /> Đơn xin nghỉ
-                    </Link>
-                    <Link to="/home/payroll" className="sidebar-link">
+                    </NavLink>
+                    <NavLink to="/home/payroll" className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}`}>
                         <DollarSign size={17} /> Bảng Lương
-                    </Link>
-                    <Link to="/home/profile" className="sidebar-link">
+                    </NavLink>
+                    <NavLink to="/home/profile" className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}`}>
                         <UserCircle size={17} /> Hồ sơ cá nhân
-                    </Link>
+                    </NavLink>
                 </nav>
 
                 <div className="sidebar-footer">

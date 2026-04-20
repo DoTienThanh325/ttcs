@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Save } from 'lucide-react';
-import './AddDependents.css';
 
 const AddDependent = () => {
     const token = localStorage.getItem('token');

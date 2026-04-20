@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import './NewsCreate.css';
 
 const CreateNews = () => {
     const navigate = useNavigate();

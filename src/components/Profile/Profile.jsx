@@ -1,7 +1,7 @@
+/* eslint-disable no-unused-vars */
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { User, Calendar, Mail, Phone, MapPin, Briefcase, Building2, DollarSign, FileText, Shield, Users } from 'lucide-react';
-import './Profile.css';
 
 const Profile = () => {
     const [profile, setProfile] = useState(null);

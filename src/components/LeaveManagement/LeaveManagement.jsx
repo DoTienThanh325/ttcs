@@ -5,7 +5,6 @@ import { useNavigate } from 'react-router-dom';
 import { Check, X, Calendar, ClipboardList, Send, FileText, Clock, RefreshCw } from 'lucide-react';
 import { Client } from '@stomp/stompjs';
 import SockJS from 'sockjs-client/dist/sockjs.min.js';
-import './LeaveManagement.css';
 
 const LeaveManagement = () => {
     const navigate = useNavigate();
@@ -326,10 +325,10 @@ const LeaveManagement = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {pendingLeaves.length === 0 ? (
+                            {pendingLeaves.filter(leave => leave.approvalStatus === 'PENDING').length === 0 ? (
                                 <tr><td colSpan="7" style={{ textAlign: 'center', padding: '20px', color: 'var(--text-muted)' }}>Không có đơn nào cần duyệt lúc này.</td></tr>
                             ) : (
-                                pendingLeaves.map((leave, idx) => (
+                                pendingLeaves.filter(leave => leave.approvalStatus === 'PENDING').map((leave, idx) => (
                                     <tr key={idx}>
                                         <td style={{ fontWeight: 'bold' }}>{leave.employeeName || `ID: ${leave.employeeId}`}</td>
                                         <td>{leave.leaveType}</td>

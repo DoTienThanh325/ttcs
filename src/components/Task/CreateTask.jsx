@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2 } from 'lucide-react';
-import './CreateTask.css';
 
 const CreateTask = () => {
     const navigate = useNavigate();
@@ -61,18 +60,18 @@ const CreateTask = () => {
         setError("");
 
         if (!form.title.trim()) { setError("Vui lòng nhập tiêu đề!"); return; }
-        if (!form.dueDate)       { setError("Vui lòng chọn hạn hoàn thành!"); return; }
+        if (!form.dueDate) { setError("Vui lòng chọn hạn hoàn thành!"); return; }
         if (selectedStaffIds.length === 0) { setError("Vui lòng chọn ít nhất một nhân viên!"); return; }
 
         setSubmitting(true);
         try {
             const payload = {
-                title:          form.title.trim(),
-                description:    form.description.trim(),
-                dueDate:        toVietnamese(form.dueDate),
-                priority:       form.priority,
+                title: form.title.trim(),
+                description: form.description.trim(),
+                dueDate: toVietnamese(form.dueDate),
+                priority: form.priority,
                 personalStatus: "IN_PROGRESS",
-                staffId:        selectedStaffIds,   // ArrayList<Integer> backend expect
+                staffId: selectedStaffIds,   // ArrayList<Integer> backend expect
             };
 
             const res = await fetch("http://localhost:8081/api/task/create", {
@@ -100,7 +99,7 @@ const CreateTask = () => {
             <button className="form-page-back" onClick={() => navigate(-1)}>
                 <ArrowLeft size={16} /> Quay lại
             </button>
-            
+
             <div className="page-card">
                 <h2 className="form-page-title">Tạo công việc mới</h2>
 

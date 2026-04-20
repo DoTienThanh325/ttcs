@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { User, Lock, ArrowRight, Loader2, CheckCircle, Eye, EyeOff } from 'lucide-react';
-import './Login.css';
 
 const Login = () => {
     const navigate = useNavigate();
@@ -44,7 +43,7 @@ const Login = () => {
                         Authorization: 'Bearer ' + token,
                     }
                 })
-                if(userResponse.ok)  {
+                if (userResponse.ok) {
                     const userData = await userResponse.json();
                     localStorage.setItem('user', JSON.stringify(userData));
                     localStorage.setItem('role', userData.role);

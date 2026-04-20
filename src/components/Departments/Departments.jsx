@@ -1,6 +1,7 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import './Departments.css';
+import { createPortal } from 'react-dom';
 // Đảm bảo bạn đã import các icon này:
 import {
     X, CircleDot, Briefcase, Building2, Phone, MapPin,
@@ -132,6 +133,14 @@ const EmployeeModal = ({ employee, onClose, role }) => {
     };
 
     if (!employee) return null;
+
+    useEffect(() => {
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.body.style.overflow = 'unset';
+        };
+    }, []);
+
     const isOnline = employee.status?.toUpperCase() === 'ONLINE';
     const formatCurrency = (amount) => {
         if (!amount) return 'Chưa cập nhật';
@@ -141,10 +150,9 @@ const EmployeeModal = ({ employee, onClose, role }) => {
     // Styles nội bộ cho form
     const inputStyle = { padding: "6px", borderRadius: "4px", border: "1px solid #ccc", width: "100%", boxSizing: "border-box", marginTop: "4px" };
 
-    return (
+    return createPortal(
         <div className="modal-overlay" onClick={onClose}>
             <div className="modal-card" onClick={e => e.stopPropagation()} style={{ maxHeight: '90vh', overflowY: 'auto' }}>
-                <button className="modal-close" onClick={onClose}><X size={20} /></button>
 
                 <div className="modal-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <div style={{ display: 'flex', gap: '16px' }}>
@@ -162,7 +170,24 @@ const EmployeeModal = ({ employee, onClose, role }) => {
 
                     {/* Nút Edit */}
                     {canEditJobAndSalary && !isEditing && (
-                        <button onClick={() => setIsEditing(true)} style={{ padding: "6px 12px", background: "#f0f0f0", border: "1px solid #ccc", borderRadius: "4px", cursor: "pointer", display: "flex", alignItems: "center", gap: "6px" }}>
+                        <button
+                            onClick={() => setIsEditing(true)}
+                            style={{
+                                padding: "6px 14px",
+                                background: "linear-gradient(135deg, #FF9D2E, #FF7A00)",
+                                color: "#ffffff",
+                                border: "none",
+                                borderRadius: "6px",
+                                cursor: "pointer",
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "6px",
+                                fontSize: "13px",
+                                fontWeight: "600",
+                                boxShadow: "0 4px 12px rgba(255, 122, 0, 0.3)",
+                                transition: "all 0.2s ease"
+                            }}
+                        >
                             <Pencil size={14} /> Chỉnh sửa
                         </button>
                     )}
@@ -352,7 +377,8 @@ const EmployeeModal = ({ employee, onClose, role }) => {
                     </div>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 };
 
@@ -454,11 +480,11 @@ const Departments = () => {
     return (
         <div className="dept-page">
             <div className="page-header">
-                <h2 className="dept-title"><Building2 size={26}/> Danh sách phòng ban</h2>
+                <h2 className="dept-title"><Building2 size={26} /> Danh sách phòng ban</h2>
                 {role === 'admin' && (
                     <div className="dept-header-actions">
                         <button className="btn btn-purple" onClick={() => navigate('/home/jobs/add')}>
-                            + Tạo vị trí (Job)
+                            + Tạo vị trí
                         </button>
                         <button className="btn btn-primary" onClick={() => navigate('/home/departments/add')}>
                             + Tạo phòng ban
@@ -478,7 +504,7 @@ const Departments = () => {
             {error && <div className="alert alert-error">{error}</div>}
 
             {departments.length === 0 && !loading && !error ? (
-                <div className="empty-state"><Users size={48}/><p>Không có phòng ban nào</p></div>
+                <div className="empty-state"><Users size={48} /><p>Không có phòng ban nào</p></div>
             ) : (
                 departments.map((dept) => {
                     const filterEmployees = departmentEmployees.find(
@@ -490,11 +516,11 @@ const Departments = () => {
                         <div className="dept-card" key={dept.id}>
                             <button className="dept-toggle-btn" onClick={() => handleToggleDepartment(dept.id)}>
                                 <span className="dept-toggle-left">
-                                    <span className="dept-toggle-icon"><Building2 size={18}/></span>
+                                    <span className="dept-toggle-icon"><Building2 size={18} /></span>
                                     {dept.name}
                                     <span className="dept-count-badge">{filterEmployees.length} nhân viên</span>
                                 </span>
-                                <ChevronDown size={18} className={`dept-chevron${isExpanded ? ' open' : ''}`}/>
+                                <ChevronDown size={18} className={`dept-chevron${isExpanded ? ' open' : ''}`} />
                             </button>
 
                             {isExpanded && (

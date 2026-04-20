@@ -1,8 +1,6 @@
-/* eslint-disable no-unused-vars */
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Briefcase, PlusCircle, ArrowLeft } from 'lucide-react';
-import './Departments.css';
 
 const CreateJob = () => {
     const navigate = useNavigate();
@@ -57,7 +55,7 @@ const CreateJob = () => {
 
             <div className="page-card">
                 <h2 className="form-page-title">
-                    <Briefcase size={24} color="var(--purple)" /> Tạo Vị Trí (Job) Mới
+                    <Briefcase size={24} color="var(--primary)" /> Tạo Vị Trí Mới
                 </h2>
 
                 {error && <div className="alert alert-error">{error}</div>}
@@ -87,12 +85,9 @@ const CreateJob = () => {
                             value={form.salaryCoefficient}
                             onChange={(e) => setForm({ ...form, salaryCoefficient: e.target.value })}
                         />
-                        <p className="form-help-text">
-                            Dùng để nhân với lương cơ bản (mặc định là 1.0)
-                        </p>
                     </div>
 
-                    <div>
+                    <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                         <button type="submit" className="btn btn-purple" disabled={loading || !form.jobName.trim()}>
                             {loading ? 'Đang tạo...' : <><PlusCircle size={18} /> Xác Nhận Tạo</>}
                         </button>

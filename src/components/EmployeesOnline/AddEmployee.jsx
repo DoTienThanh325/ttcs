@@ -24,6 +24,7 @@ const AddEmployee = () => {
     const [message, setMessage] = useState('');
     const [departments, setDepartments] = useState([]);
     const [jobs, setJobs] = useState([]);
+    const navigate = useNavigate();
 
     useEffect(() => {
         fetch('http://localhost:8081/department/all', {
@@ -130,7 +131,7 @@ const AddEmployee = () => {
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                             <div>
                                 <label className="form-label" htmlFor="name">Họ và Tên</label>
-                                <input className="form-input" type="text" id="name" value={formData.name} onChange={handleChange} required />
+                                <input className="form-input" type="text" id="name" value={formData.name} onChange={handleChange} placeholder='Nguyễn Văn A' required />
                             </div>
                             <div>
                                 <label className="form-label" htmlFor='birthday'>Ngày sinh</label>
@@ -145,11 +146,11 @@ const AddEmployee = () => {
                             </div>
                             <div>
                                 <label className="form-label" htmlFor="phoneNumber">Số điện thoại</label>
-                                <input className="form-input" type="text" id="phoneNumber" value={formData.phoneNumber} onChange={handleChange} required />
+                                <input className="form-input" type="text" id="phoneNumber" value={formData.phoneNumber} onChange={handleChange} placeholder='09xxxx' required />
                             </div>
                             <div style={{ gridColumn: 'span 2' }}>
                                 <label className="form-label" htmlFor='email'>Email</label>
-                                <input className="form-input" type="email" id="email" value={formData.email} onChange={handleChange} required />
+                                <input className="form-input" type="email" id="email" value={formData.email} onChange={handleChange} placeholder='nguyenvana@gmail.com' required />
                             </div>
                             <div style={{ gridColumn: 'span 2' }}>
                                 <label className="form-label" htmlFor='address'>Địa chỉ</label>

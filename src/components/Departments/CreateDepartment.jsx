@@ -1,8 +1,6 @@
-/* eslint-disable no-unused-vars */
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Building2, PlusCircle, ArrowLeft } from 'lucide-react';
-import './Departments.css';
 
 const CreateDepartment = () => {
     const navigate = useNavigate();
@@ -75,7 +73,7 @@ const CreateDepartment = () => {
                         />
                     </div>
 
-                    <div>
+                    <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                         <button type="submit" className="btn btn-primary" disabled={loading || !name.trim()}>
                             {loading ? 'Đang tạo...' : <><PlusCircle size={18} /> Xác Nhận Tạo</>}
                         </button>

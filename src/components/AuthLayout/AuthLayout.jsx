@@ -1,7 +1,6 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { Building2 } from 'lucide-react';
-import './AuthLayout.css';
 
 const AuthLayout = () => {
     return (

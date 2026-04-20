@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Eye, EyeOff, ArrowLeft, KeyRound } from "lucide-react";
-import './ChangePassword.css';
 
 const ChangePassword = () => {
     const token = localStorage.getItem('token');

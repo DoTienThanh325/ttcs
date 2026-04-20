@@ -1,8 +1,7 @@
-/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DollarSign, PlusCircle, CheckCircle, XCircle } from 'lucide-react';
-import './Payroll.css';
 
 const Payroll = () => {
     const navigate = useNavigate();

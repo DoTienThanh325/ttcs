@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft } from 'lucide-react';
-import './Insurances.css';
 
 const Insurances = () => {
     const location = useLocation();

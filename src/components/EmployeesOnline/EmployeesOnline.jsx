@@ -9,7 +9,6 @@ import {
     X, Phone, MapPin, Briefcase, Filter, Pencil, Trash2
 } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
-import './EmployeesOnline.css';
 
 // --------------- Online Notification Toast ---------------
 const OnlineToast = ({ employee, onDismiss }) => {
