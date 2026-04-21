@@ -5,6 +5,7 @@ import java.util.*;
 
 @Data
 public class EmployeeDTO {
+    private Integer id;
     private String name;
     private String birthday;
     private String gender;

@@ -17,6 +17,7 @@ import com.management.employee.Utils.NumberUtils;
 import com.management.employee.model.EmployeeDTO;
 import com.management.employee.model.EmployeeHomeAdminDTO;
 import com.management.employee.model.EmployeeSignUpDTO;
+import com.management.employee.model.EmployeeTaskAssigedDTO;
 
 @Service
 public class EmployeeServiceImpl implements EmployeeService {
@@ -41,6 +42,9 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Autowired
     private InsuranceRepository insuranceRepository;
 
+    @Autowired
+    private TaskAssignmentRepository taskAssignmentRepository;
+
     private List<EmployeeHomeAdminDTO> convertToHomeAdminDTOList(List<EmployeeEntity> employeeEntities) {
         List<EmployeeHomeAdminDTO> employeeHomeAdminDTOs = new ArrayList<>();
         for (EmployeeEntity employeeEntity : employeeEntities) {
@@ -63,8 +67,9 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public List<EmployeeHomeAdminDTO> findByStatus() {
-        List<EmployeeEntity> employeeEntities = employeeRepository.findByEmployeeAccount_Status("ONLINE");
+    public List<EmployeeHomeAdminDTO> findByStatus(Integer employeeId) {
+        List<EmployeeEntity> employeeEntities = employeeRepository.findByIdNotAndEmployeeAccount_Status(employeeId,
+                "ONLINE");
         return convertToHomeAdminDTOList(employeeEntities);
     }
 
@@ -230,5 +235,58 @@ public class EmployeeServiceImpl implements EmployeeService {
         EmployeeEntity employeeEntity = employeeRepository.findById(employeeId)
                 .orElseThrow(() -> new RuntimeException("Can't find employee!"));
         employeeRepository.delete(employeeEntity);
+    }
+
+    @Override
+    public List<EmployeeHomeAdminDTO> getAssignableEmployees(Integer employeeId) {
+        EmployeeEntity employee = employeeRepository.findById(employeeId)
+                .orElseThrow(() -> new RuntimeException("Can't find employee!"));
+        String role = employee.getEmployeeAccount().getRole();
+        List<EmployeeEntity> result = new ArrayList<>();
+
+        switch (role) {
+            case "ADMIN":
+                // Admin giao việc cho giám đốc bộ phận (role MANAGER)
+                result.addAll(employeeRepository.findByEmployeeAccount_Role("MANAGER"));
+                break;
+            case "MANAGER":
+                // Manager giao việc cho trưởng phòng (role LEAD) trong phòng ban của mình
+                List<ManagerDepartmentEntity> managerDepartmentEntities = employee.getManagerDepartmentEntities();
+                for (ManagerDepartmentEntity managerDepartmentEntity : managerDepartmentEntities) {
+                    result.addAll(employeeRepository.findByDepartment_IdAndEmployeeAccount_Role(
+                            managerDepartmentEntity.getDepartment().getId(), "LEAD"));
+                }
+                break;
+            case "LEAD":
+                // Lead giao việc cho nhân viên (role STAFF) trong phòng mình, trừ chính mình
+                result.addAll(employeeRepository.findByDepartment_IdAndEmployeeAccount_Role(
+                        employee.getDepartment().getId(), "STAFF"));
+                break;
+            default:
+                result = new ArrayList<>();
+        }
+
+        return result.stream()
+                .map(employeeConverter::convertToHomeAdminDTO)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<EmployeeTaskAssigedDTO> getAssignedTasks(Integer taskId) {
+        List<TaskAssignmentEntity> taskAssignments = taskAssignmentRepository.findByTaskId(taskId);
+        List<EmployeeTaskAssigedDTO> employeeTaskAssigedDTOs = new ArrayList<>();
+        for (TaskAssignmentEntity taskAssignmentEntity : taskAssignments) {
+            EmployeeTaskAssigedDTO employeeTaskAssigedDTO = EmployeeTaskAssigedDTO.builder()
+                    .employeeName(taskAssignmentEntity.getStaff().getName())
+                    .jobName(taskAssignmentEntity.getStaff().getJob().getJobName())
+                    .departmentName(taskAssignmentEntity.getStaff().getDepartment().getName())
+                    .assignedDate(DateFormatter.formatToVietnamese(taskAssignmentEntity.getAssignedDate()))
+                    .personalStatus(taskAssignmentEntity.getPersonalStatus())
+                    .completedDate(DateFormatter.formatToVietnamese(taskAssignmentEntity.getCompletedDate()))
+                    .submitUrl(taskAssignmentEntity.getSubmitUrl())
+                    .build();
+            employeeTaskAssigedDTOs.add(employeeTaskAssigedDTO);
+        }
+        return employeeTaskAssigedDTOs;
     }
 }

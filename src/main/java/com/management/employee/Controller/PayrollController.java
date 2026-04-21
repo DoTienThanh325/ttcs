@@ -23,7 +23,7 @@ public class PayrollController {
             if (employeeAccountEntity == null) {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User is not authenticated");
             }
-            
+
             Integer employeeId = employeeAccountEntity.getEmployee().getId();
 
             return ResponseEntity.ok(payrollService.findByEmployeeId(employeeId));
@@ -37,4 +37,21 @@ public class PayrollController {
         }
     }
 
+    @PostMapping("/create")
+    public ResponseEntity<?> createPayroll(@AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity,
+            @RequestBody Map<String, String> requestBody) {
+        try {
+            if (employeeAccountEntity == null) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User is not authenticated");
+            }
+
+            Integer employeeId = Integer.parseInt(requestBody.get("employeeId"));
+            Double monthlyBonus = Double.parseDouble(requestBody.get("monthlyBonus"));
+            payrollService.createPayroll(employeeId, monthlyBonus);
+            return ResponseEntity.ok(Collections.singletonMap("message", "Payroll created successfully"));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Collections.singletonMap("error", "Error: " + e.getMessage()));
+        }
+    }
 }

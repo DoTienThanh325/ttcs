@@ -16,7 +16,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/employee-accounts") 
+@RequestMapping("/employee-accounts")
 public class EmployeeAccountController {
     @Autowired
     private EmployeeAccountService employeeAccountService;
@@ -31,8 +31,24 @@ public class EmployeeAccountController {
         }
     }
 
+    @PatchMapping("/logout")
+    public ResponseEntity<String> logout(@AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity) {
+        try {
+            if (employeeAccountEntity == null) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User is not authenticated");
+            }
+            Integer employeeId = employeeAccountEntity.getEmployee().getId();
+            employeeAccountService.logout(employeeId);
+            return ResponseEntity.ok("Logout successfully");
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error: " + e.getMessage());
+        }
+    }
+
     @PatchMapping("/change-password")
-    public ResponseEntity<String> changePassword(@AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity,@RequestBody Map<String, String> request) {
+    public ResponseEntity<String> changePassword(@AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity,
+            @RequestBody Map<String, String> request) {
         try {
             if (employeeAccountEntity == null) {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User is not authenticated");
@@ -52,7 +68,8 @@ public class EmployeeAccountController {
     }
 
     @PutMapping("/change-avatar")
-    public ResponseEntity<String> changeAvatar(@AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity, @RequestBody Map<String, String> request) {
+    public ResponseEntity<String> changeAvatar(@AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity,
+            @RequestBody Map<String, String> request) {
         try {
             if (employeeAccountEntity == null) {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User is not authenticated");
@@ -78,7 +95,6 @@ public class EmployeeAccountController {
         }
     }
 
-
     @GetMapping("/me")
     public ResponseEntity<?> getMe(@AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity) {
         if (employeeAccountEntity == null) {
@@ -89,6 +105,8 @@ public class EmployeeAccountController {
         response.put("username", employeeAccountEntity.getUsername());
         response.put("role", employeeAccountEntity.getRole());
         response.put("name", employeeAccountEntity.getEmployee().getName());
+        response.put("avatarUrl", employeeAccountEntity.getAvatarUrl());
         return ResponseEntity.ok(response);
     }
+
 }

@@ -21,15 +21,16 @@ public class DependentsController {
     DependentService dependentService;
 
     @PostMapping("/add")
-    public ResponseEntity<?> addDependent(@AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity, @RequestBody List<EmployeeDependentsDTO> dependents) {
+    public ResponseEntity<?> addDependent(@AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity,
+            @RequestBody EmployeeDependentsDTO dependent) {
         try {
             if (employeeAccountEntity == null) {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User is not authenticated");
             }
-            
+
             Integer employeeId = employeeAccountEntity.getEmployee().getId();
 
-            dependentService.addDependent(employeeId, dependents);
+            dependentService.addDependent(employeeId, dependent);
 
             return ResponseEntity.ok("Dependent added successfully");
 

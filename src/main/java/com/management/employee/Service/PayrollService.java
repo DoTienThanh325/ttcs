@@ -6,4 +6,6 @@ import com.management.employee.model.PayrollDTO;
 
 public interface PayrollService {
     List<PayrollDTO> findByEmployeeId(Integer employeeId);
+
+    void createPayroll(Integer employeeId, Double monthlyBonus);
 }

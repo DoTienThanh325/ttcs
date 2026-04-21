@@ -12,4 +12,6 @@ public interface TaskAssignmentRepository extends JpaRepository<TaskAssignmentEn
     List<TaskAssignmentEntity> findAllByStaffId(Integer staffId);
 
     TaskAssignmentEntity findByTaskIdAndStaffId(Integer taskId, Integer staffId);
+
+    List<TaskAssignmentEntity> findByTaskId(Integer taskId);
 }

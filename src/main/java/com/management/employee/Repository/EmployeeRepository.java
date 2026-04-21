@@ -9,7 +9,7 @@ import java.util.List;
 public interface EmployeeRepository extends JpaRepository<EmployeeEntity, Integer>, EmployeeRepositoryCustom {
     List<EmployeeEntity> findByGender(String gender);
 
-    List<EmployeeEntity> findByEmployeeAccount_Status(String status);
+    List<EmployeeEntity> findByIdNotAndEmployeeAccount_Status(Integer employeeId, String status);
 
     List<EmployeeEntity> findByEmployeeAccount_Role(String role);
 

@@ -1,74 +1,88 @@
 package com.management.employee.Utils;
 
 import org.springframework.stereotype.Component;
-
 import com.management.employee.Entity.EmployeeAccountEntity;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import lombok.*;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 
-import java.security.*;
+import java.security.Key;
 import java.util.*;
 import java.util.function.Function;
 
 @Component
 @RequiredArgsConstructor
 public class JwtTokenUtil {
+
     @Value("${jwt.secretKey}")
     private String secretKey;
 
-    @Value("${jwt.expiration}")
-    private long expiration;
-
-    public String generateToken(EmployeeAccountEntity employeeAccount) throws Exception {
+    // ================== GENERATE TOKEN ==================
+    public String generateToken(EmployeeAccountEntity employeeAccount) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("username", employeeAccount.getUsername());
-        try {
-            String token = Jwts.builder()
-                    .setClaims(claims)
-                    .setSubject(employeeAccount.getUsername())
-                    .setIssuedAt(new Date(System.currentTimeMillis()))
-                    .setExpiration(new Date(System.currentTimeMillis() + expiration * 1000))
-                    .signWith(getSigningKey(), SignatureAlgorithm.HS256)
-                    .compact();
-            return token;
-        } catch (Exception e) {
-            throw new Exception("Error generating token: " + e.getMessage());
-        }
+
+        return Jwts.builder()
+                .setClaims(claims)
+                .setSubject(employeeAccount.getUsername())
+                .setIssuedAt(new Date(System.currentTimeMillis()))
+                // ❌ Không set expiration → token vô hạn
+                .signWith(getSigningKey(), SignatureAlgorithm.HS256)
+                .compact();
     }
 
+    // ================== KEY ==================
     private Key getSigningKey() {
         byte[] bytes = Decoders.BASE64.decode(secretKey);
         return Keys.hmacShaKeyFor(bytes);
     }
 
+    // ================== EXTRACT CLAIM ==================
     public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
-        final Claims claims = this.extractAllClaims(token);
+        final Claims claims = extractAllClaims(token);
         return claimsResolver.apply(claims);
     }
 
+    // ================== CHECK EXPIRED ==================
     public boolean isTokenExpired(String token) {
-        Date expirationDate = this.extractClaim(token, Claims::getExpiration);
-        return expirationDate.before(new Date());
+        try {
+            Date expirationDate = extractClaim(token, Claims::getExpiration);
+            if (expirationDate == null)
+                return false; // token vô hạn
+            return expirationDate.before(new Date());
+        } catch (Exception e) {
+            return true; // nếu lỗi parse → coi như expired
+        }
     }
 
+    // ================== PARSE TOKEN ==================
     private Claims extractAllClaims(String token) {
-        return Jwts.parserBuilder()
-                .setSigningKey(getSigningKey())
-                .build()
-                .parseClaimsJws(token)
-                .getBody();
+        try {
+            return Jwts.parserBuilder()
+                    .setSigningKey(getSigningKey())
+                    .build()
+                    .parseClaimsJws(token)
+                    .getBody();
+        } catch (JwtException e) {
+            throw new RuntimeException("Invalid or malformed token");
+        }
     }
 
+    // ================== GET USERNAME ==================
     public String extractUsername(String token) {
-        return this.extractClaim(token, Claims::getSubject);
+        return extractClaim(token, Claims::getSubject);
     }
 
+    // ================== VALIDATE ==================
     public boolean validateToken(String token, EmployeeAccountEntity employeeAccount) {
-        final String username = this.extractUsername(token);
-        return (username.equals(employeeAccount.getUsername()) && !isTokenExpired(token));
+        try {
+            final String username = extractUsername(token);
+            return (username.equals(employeeAccount.getUsername()) && !isTokenExpired(token));
+        } catch (Exception e) {
+            return false;
+        }
     }
 }

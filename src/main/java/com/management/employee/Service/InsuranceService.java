@@ -6,4 +6,5 @@ import com.management.employee.model.InsuranceDTO;
 
 public interface InsuranceService {
     List<InsuranceDTO> findAll();
+    void addInsurance(InsuranceDTO insuranceDTO);
 }

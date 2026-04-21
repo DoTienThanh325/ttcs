@@ -6,6 +6,7 @@ import com.management.employee.Entity.EmployeeAccountEntity;
 import com.management.employee.model.EmployeeDTO;
 import com.management.employee.model.EmployeeHomeAdminDTO;
 import com.management.employee.model.EmployeeSignUpDTO;
+import com.management.employee.model.EmployeeTaskAssigedDTO;
 
 public interface EmployeeService {
     EmployeeDTO findById(Integer id);
@@ -14,7 +15,7 @@ public interface EmployeeService {
 
     List<EmployeeHomeAdminDTO> findByNameAndDepartment(String name, String department);
 
-    List<EmployeeHomeAdminDTO> findByStatus();
+    List<EmployeeHomeAdminDTO> findByStatus(Integer employeeId);
 
     List<EmployeeHomeAdminDTO> findByDepartment_Id(Integer departmentId);
 
@@ -34,4 +35,9 @@ public interface EmployeeService {
     void changeEmployeeInfo(Map<String, String> employeeInfo, Integer employeeId);
 
     void deleteEmployee(Integer employeeId);
+
+    List<EmployeeHomeAdminDTO> getAssignableEmployees(Integer employeeId);
+
+    // get list employee assigned to task
+    List<EmployeeTaskAssigedDTO> getAssignedTasks(Integer taskId);
 }

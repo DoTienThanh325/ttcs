@@ -31,7 +31,9 @@ public class WebSecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers("/home", "/employee-accounts/login").permitAll()
-                        // Đã sửa dòng dưới đây: thêm HttpMethod và .name()
+                        // Cho phép WebSocket SockJS endpoint không cần xác thực HTTP level
+                        // (token vẫn được validate ở STOMP layer)
+                        .requestMatchers("/ws/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

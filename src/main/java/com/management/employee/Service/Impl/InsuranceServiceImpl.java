@@ -1,6 +1,5 @@
 package com.management.employee.Service.Impl;
 
-
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -20,6 +19,7 @@ public class InsuranceServiceImpl implements InsuranceService {
 
     @Autowired
     private InsuranceConverter insuranceConverter;
+
     @Override
     public List<InsuranceDTO> findAll() {
         List<InsuranceEntity> insuranceEntities = insuranceRepository.findAll();
@@ -27,8 +27,15 @@ public class InsuranceServiceImpl implements InsuranceService {
                 .map(insuranceEntity -> {
                     return insuranceConverter.convertToDTO(insuranceEntity);
                 })
-                .collect(Collectors.toList()); 
+                .collect(Collectors.toList());
         return insurances;
+    }
+
+    @Override
+    public void addInsurance(InsuranceDTO insuranceDTO) {
+        InsuranceEntity insuranceEntity = new InsuranceEntity();
+        insuranceEntity.setInsuranceName(insuranceDTO.getInsuranceName());
+        insuranceRepository.save(insuranceEntity);
     }
 
 }

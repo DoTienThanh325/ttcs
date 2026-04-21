@@ -10,7 +10,9 @@ import com.management.employee.model.LeaveManagementDTO;
 public class LeaveManagementConverter {
     public LeaveManagementDTO toDTO(LeaveManagementEntity leaveManagementEntity) {
         return LeaveManagementDTO.builder()
+                .id(leaveManagementEntity.getId())
                 .employeeId(leaveManagementEntity.getEmployee().getId())
+                .employeeName(leaveManagementEntity.getEmployee().getName())
                 .leaveType(leaveManagementEntity.getLeaveType())
                 .startDate(DateFormatter.formatToVietnamese(leaveManagementEntity.getStartDate()))
                 .endDate(DateFormatter.formatToVietnamese(leaveManagementEntity.getEndDate()))

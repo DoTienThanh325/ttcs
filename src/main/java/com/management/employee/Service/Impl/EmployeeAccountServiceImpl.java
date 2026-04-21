@@ -1,9 +1,14 @@
 package com.management.employee.Service.Impl;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.Map;
 import java.util.Optional;
 
 import com.management.employee.Converter.EmployeeConverter;
+
+import java.util.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -12,10 +17,13 @@ import org.springframework.stereotype.Service;
 
 import com.management.employee.Entity.DepartmentEntity;
 import com.management.employee.Entity.EmployeeAccountEntity;
+import com.management.employee.Entity.EmployeeEntity;
 import com.management.employee.Entity.JobEntity;
+import com.management.employee.Entity.TimesheetManagementEntity;
 import com.management.employee.Repository.DepartmentRepository;
 import com.management.employee.Repository.EmployeeAccountRepository;
 import com.management.employee.Repository.JobRepository;
+import com.management.employee.Repository.TimesheetManagementRepository;
 import com.management.employee.Service.EmployeeAccountService;
 import com.management.employee.Utils.*;
 import com.management.employee.model.EmployeeSignUpDTO;
@@ -43,6 +51,9 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
     @Autowired
     private SimpMessagingTemplate simpMessagingTemplate;
 
+    @Autowired
+    private TimesheetManagementRepository timesheetManagementRepository;
+
     @Override
     public String login(String username, String password) throws Exception {
         Optional<EmployeeAccountEntity> optionalEmployeeAccount = employeeAccountRepository.findByUsername(username);
@@ -57,19 +68,65 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
         UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(username,
                 password, employeeAccount.getAuthorities());
         employeeAccount.setStatus("ONLINE");
+
+        LocalDateTime now = LocalDateTime.now().withNano(0);
+        EmployeeEntity employeeEntity = employeeAccount.getEmployee();
+        TimesheetManagementEntity timesheetManagementEntity = timesheetManagementRepository
+                .findByEmployeeIdAndDate(employeeEntity.getId(), now.toLocalDate());
+        if (timesheetManagementEntity == null) {
+            LocalTime deadline = LocalTime.of(8, 0);
+            String status = now.toLocalTime().isAfter(deadline) ? "LATE" : "ON_TIME";
+            List<TimesheetManagementEntity> timesheetManagementEntities = employeeEntity.getTimesheetManagements();
+            timesheetManagementEntity = TimesheetManagementEntity.builder()
+                    .employee(employeeEntity)
+                    .date(now.toLocalDate())
+                    .timeIn(now.toLocalTime()) // LocalTime — khớp với kiểu cột TIME trong DB
+                    .attendanceStatus(status)
+                    .build();
+            timesheetManagementEntities.add(timesheetManagementEntity);
+            employeeEntity.setTimesheetManagements(timesheetManagementEntities);
+        }
+        employeeAccount.setEmployee(employeeEntity);
+
         employeeAccountRepository.save(employeeAccount);
-        
+
         if (employeeAccount.getEmployee() != null) {
             try {
-                simpMessagingTemplate.convertAndSend("/topic/online-employees", 
-                    employeeConverter.convertToHomeAdminDTO(employeeAccount.getEmployee()));
+                simpMessagingTemplate.convertAndSend("/topic/online-employees",
+                        employeeConverter.convertToHomeAdminDTO(employeeAccount.getEmployee()));
             } catch (Exception e) {
                 System.err.println("Websocket error: " + e.getMessage());
             }
         }
-        
+
         authenticationManager.authenticate(authenticationToken);
         return jwtTokenUtil.generateToken(employeeAccount);
+    }
+
+    @Override
+    public void logout(Integer employeeId) throws Exception {
+        Optional<EmployeeAccountEntity> optionalEmployeeAccount = employeeAccountRepository.findById(employeeId);
+        if (optionalEmployeeAccount.isEmpty()) {
+            throw new Exception("Invalid username or password");
+        }
+        EmployeeAccountEntity employeeAccount = optionalEmployeeAccount.get();
+        employeeAccount.setStatus("OFFLINE");
+        TimesheetManagementEntity timesheetManagementEntity = timesheetManagementRepository
+                .findByEmployeeIdAndDate(employeeId, LocalDate.now());
+        if (timesheetManagementEntity != null) {
+            timesheetManagementEntity.setTimeOut(LocalDateTime.now().toLocalTime().withNano(0)); // LocalTime
+            timesheetManagementRepository.save(timesheetManagementEntity);
+        }
+        employeeAccountRepository.save(employeeAccount);
+
+        if (employeeAccount.getEmployee() != null) {
+            try {
+                simpMessagingTemplate.convertAndSend("/topic/online-employees",
+                        employeeConverter.convertToHomeAdminDTO(employeeAccount.getEmployee()));
+            } catch (Exception e) {
+                System.err.println("Websocket error: " + e.getMessage());
+            }
+        }
     }
 
     @Override
@@ -113,7 +170,8 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
         }
 
         String[] arr = employeeSignUpDTO.getBirthday().split("/");
-        String password = String.format("%02d", Integer.parseInt(arr[0])) + String.format("%02d", Integer.parseInt(arr[1])) + arr[2];
+        String password = String.format("%02d", Integer.parseInt(arr[0]))
+                + String.format("%02d", Integer.parseInt(arr[1])) + arr[2];
         String encodedPassword = passwordEncoder.encode(password);
 
         JobEntity jobEntity = jobRepository.findById(employeeSignUpDTO.getJobId()).orElseThrow(
@@ -150,21 +208,22 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
     }
 
     @Override
-    public void changeAvatar(Integer employeeId, String avatarUrl){
+    public void changeAvatar(Integer employeeId, String avatarUrl) {
         EmployeeAccountEntity employeeAccount = employeeAccountRepository.findById(employeeId).orElse(null);
         if (employeeAccount == null) {
             throw new RuntimeException("Employee account not found with ID: " + employeeId);
-        }
-        else if (avatarUrl == null || avatarUrl.trim().isEmpty()) {
+        } else if (avatarUrl == null || avatarUrl.trim().isEmpty()) {
             throw new IllegalArgumentException("Avatar URL must not be empty!");
         }
-        employeeAccount.setAvatarUrl(avatarUrl);;
+        employeeAccount.setAvatarUrl(avatarUrl);
+        ;
         employeeAccountRepository.save(employeeAccount);
     }
 
     @Override
     public void changePassword(Integer employeeId, Map<String, String> request) {
-        EmployeeAccountEntity employeeAccount = employeeAccountRepository.findById(employeeId).orElseThrow(() -> new RuntimeException("Employee account not found with ID: " + employeeId));
+        EmployeeAccountEntity employeeAccount = employeeAccountRepository.findById(employeeId)
+                .orElseThrow(() -> new RuntimeException("Employee account not found with ID: " + employeeId));
 
         String currentPassword = request.get("currentPassword");
         String newPassword = request.get("newPassword");

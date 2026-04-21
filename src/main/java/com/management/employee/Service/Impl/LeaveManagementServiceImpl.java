@@ -95,6 +95,15 @@ public class LeaveManagementServiceImpl implements LeaveManagementService {
                 .orElseThrow(() -> new RuntimeException("Leave not found"));
         leaveManagementEntity.setApprovalStatus("APPROVED");
         leaveManagementRepository.save(leaveManagementEntity);
+
+        // Gửi thông báo lại cho nhân viên (requester)
+        try {
+            LeaveManagementDTO notifyDTO = leaveManagementConverter.toDTO(leaveManagementEntity);
+            Integer requesterId = leaveManagementEntity.getEmployee().getId();
+            simpMessagingTemplate.convertAndSend("/topic/leaves/" + requesterId, notifyDTO);
+        } catch (Exception e) {
+            System.err.println("Websocket error: " + e.getMessage());
+        }
     }
 
     @Override
@@ -122,7 +131,8 @@ public class LeaveManagementServiceImpl implements LeaveManagementService {
             default:
                 throw new RuntimeException("Role not authorized to view leave requests");
         }
-        return leaves.stream().map(leaveManagementConverter::toDTO).collect(Collectors.toList());
+        return leaves != null ? leaves.stream().map(leaveManagementConverter::toDTO).collect(Collectors.toList())
+                : new ArrayList<>();
     }
 
     @Override

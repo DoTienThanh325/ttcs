@@ -17,6 +17,9 @@ public class EmployeeConverter {
     @Autowired
     private ModelMapper modelMapper;
 
+    @Autowired
+    private EmployeeDependentsConverter employeeDependentsConverter;
+
     public EmployeeDTO convertToDTO(EmployeeEntity employeeEntity) {
         EmployeeDTO employeeDTO = modelMapper.map(employeeEntity, EmployeeDTO.class);
         employeeDTO.setDepartment(employeeEntity.getDepartment().getName());
@@ -35,7 +38,7 @@ public class EmployeeConverter {
                         : null);
 
         List<EducationLevelEntity> educationLevels = employeeEntity.getEducationLevels();
-        if(educationLevels != null) {
+        if (educationLevels != null) {
             List<EducationLevelDTO> educationLevelList = new ArrayList<>();
             for (EducationLevelEntity educationLevel : educationLevels) {
                 EducationLevelDTO educationLevelDTO = new EducationLevelDTO(educationLevel.getInstitution(),
@@ -46,7 +49,7 @@ public class EmployeeConverter {
         }
 
         List<EmployeeDependentsEntity> dependents = employeeEntity.getEmployeeDependents();
-        if(dependents != null) {
+        if (dependents != null) {
             List<EmployeeDependentsDTO> dependentsList = new ArrayList<>();
             for (EmployeeDependentsEntity dependent : dependents) {
                 EmployeeDependentsDTO dependentDTO = new EmployeeDependentsDTO(dependent.getName(),
@@ -63,9 +66,9 @@ public class EmployeeConverter {
             }
             employeeDTO.setDependentsList(dependentsList);
         }
-        
+
         List<InsuranceEntity> insurances = employeeEntity.getInsurances();
-        if(insurances != null) {
+        if (insurances != null) {
             List<String> insuranceNames = new ArrayList<>();
             for (InsuranceEntity insurance : insurances) {
                 insuranceNames.add(insurance.getInsuranceName());
@@ -120,6 +123,15 @@ public class EmployeeConverter {
             }
             contract.setBasicSalary(employeeDTO.getBasicSalary());
         }
+
+        // Handle dependents
+        if (employeeDTO.getDependentsList() != null) {
+            List<EmployeeDependentsEntity> dependentsList = new ArrayList<>();
+            for (EmployeeDependentsDTO dependentDTO : employeeDTO.getDependentsList()) {
+                dependentsList.add(employeeDependentsConverter.convertToEntity(dependentDTO));
+            }
+            employeeEntity.setEmployeeDependents(dependentsList);
+        }
     }
 
     public EmployeeHomeAdminDTO convertToHomeAdminDTO(EmployeeEntity employeeEntity) {
@@ -128,6 +140,7 @@ public class EmployeeConverter {
         employeeHomeAdminDTO.setJob(employeeEntity.getJob().getJobName());
         employeeHomeAdminDTO.setStatus(
                 employeeEntity.getEmployeeAccount().getStatus().equalsIgnoreCase("ONLINE") ? "Online" : "Offline");
+        employeeHomeAdminDTO.setAvatarUrl(employeeEntity.getEmployeeAccount().getAvatarUrl());
         return employeeHomeAdminDTO;
     }
 

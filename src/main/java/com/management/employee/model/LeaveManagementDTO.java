@@ -10,7 +10,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class LeaveManagementDTO {
+    private Integer id;
     private Integer employeeId;
+    private String employeeName;
     private String leaveType;
     private String startDate;
     private String endDate;

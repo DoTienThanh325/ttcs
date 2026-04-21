@@ -46,7 +46,7 @@ public class TaskServiceImpl implements TaskService {
                 .createdDate(LocalDate.now())
                 .dueDate(DateFormatter.parseVietnamese(taskDTO.getDueDate()))
                 .priority(taskDTO.getPriority())
-                .status(taskDTO.getStatus())
+                .status("IN_PROGRESS")
                 .manager(manager)
                 .build();
 
@@ -85,6 +85,7 @@ public class TaskServiceImpl implements TaskService {
                     .priority(taskAssignmentEntity.getTask().getPriority())
                     .status(taskAssignmentEntity.getTask().getStatus())
                     .personalStatus(taskAssignmentEntity.getPersonalStatus())
+                    .submitUrl(taskAssignmentEntity.getSubmitUrl())
                     .build();
             taskDTOs.add(taskDTO);
         }
@@ -109,7 +110,7 @@ public class TaskServiceImpl implements TaskService {
     }
 
     @Override
-    public void updateTask(Integer employeeId, Map<String, String> requestBody) {
+    public void updateTaskAssignment(Integer employeeId, Map<String, String> requestBody) {
         Integer taskId = Integer.parseInt(requestBody.get("taskId"));
         String submitUrl = requestBody.get("submitUrl");
         TaskAssignmentEntity taskAssignmentEntity = taskAssignmentRepository.findByTaskIdAndStaffId(taskId, employeeId);
@@ -125,13 +126,75 @@ public class TaskServiceImpl implements TaskService {
         }
         taskAssignmentEntity.setSubmitUrl(submitUrl);
         taskAssignmentEntity.setCompletedDate(LocalDate.now());
+        String personalStatus;
         if (taskEntity.getDueDate() != null && LocalDate.now().isAfter(taskEntity.getDueDate())) {
-            taskAssignmentEntity.setPersonalStatus("LATE");
+            personalStatus = "LATE";
         } else {
-            taskAssignmentEntity.setPersonalStatus("COMPLETED");
+            personalStatus = "COMPLETED";
         }
+        taskAssignmentEntity.setPersonalStatus(personalStatus);
 
         taskAssignmentRepository.save(taskAssignmentEntity);
+
+        // Notify manager via WebSocket that the staff has completed the task
+        Integer managerId = taskEntity.getManager().getId();
+        EmployeeEntity staff = taskAssignmentEntity.getStaff();
+        Map<String, Object> notification = new HashMap<>();
+        notification.put("taskId", taskId);
+        notification.put("taskTitle", taskEntity.getTitle());
+        notification.put("staffId", employeeId);
+        notification.put("staffName", staff.getName());
+        notification.put("submitUrl", submitUrl);
+        notification.put("personalStatus", personalStatus);
+        notification.put("completedDate", LocalDate.now().toString());
+        simpMessagingTemplate.convertAndSend("/topic/tasks/manager/" + managerId, notification);
     }
 
+    @Override
+    public List<TaskDTO> getAssignedByUser(Integer employeeId) {
+        List<TaskEntity> tasks = taskRepository.findByManagerId(employeeId);
+        List<TaskDTO> taskDTOs = new ArrayList<>();
+        for (TaskEntity taskEntity : tasks) {
+            TaskDTO taskDTO = TaskDTO.builder()
+                    .id(taskEntity.getId())
+                    .title(taskEntity.getTitle())
+                    .description(taskEntity.getDescription())
+                    .dueDate(DateFormatter.formatToVietnamese(taskEntity.getDueDate()))
+                    .priority(taskEntity.getPriority())
+                    .status(taskEntity.getStatus())
+                    .build();
+            taskDTOs.add(taskDTO);
+        }
+
+        taskDTOs.sort((a, b) -> {
+            int pCmp = PriorityEnum.valueOf(a.getPriority()).getPriority()
+                    - PriorityEnum.valueOf(b.getPriority()).getPriority();
+            if (pCmp != 0) {
+                return pCmp;
+            }
+            LocalDate dateA = DateFormatter.parseVietnamese(a.getDueDate());
+            LocalDate dateB = DateFormatter.parseVietnamese(b.getDueDate());
+            if (dateA == null && dateB == null)
+                return 0;
+            if (dateA == null)
+                return 1;
+            if (dateB == null)
+                return -1;
+            return dateA.compareTo(dateB);
+        });
+        return taskDTOs;
+    }
+
+    @Override
+    public void updateTask(TaskDTO taskDTO) {
+        TaskEntity taskEntity = taskRepository.findById(taskDTO.getId())
+                .orElseThrow(() -> new RuntimeException("Task not found"));
+        taskEntity.setStatus(taskDTO.getStatus());
+        taskRepository.save(taskEntity);
+    }
+
+    @Override
+    public void deleteTask(Integer taskId) {
+        taskRepository.deleteById(taskId);
+    }
 }

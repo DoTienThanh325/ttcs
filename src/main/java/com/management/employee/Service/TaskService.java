@@ -9,5 +9,11 @@ public interface TaskService {
 
     List<TaskDTO> getAllTasks(Integer employeeId);
 
-    void updateTask(Integer employeeId, Map<String, String> requestBody);
+    void updateTaskAssignment(Integer employeeId, Map<String, String> requestBody);
+
+    List<TaskDTO> getAssignedByUser(Integer employeeId);
+
+    void updateTask(TaskDTO taskDTO);
+
+    void deleteTask(Integer taskId);
 }

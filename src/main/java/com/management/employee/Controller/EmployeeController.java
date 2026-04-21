@@ -21,8 +21,9 @@ public class EmployeeController {
 
     // Danh sách hiển thị các tài khoản nhân viên online
     @GetMapping("/admin/employee")
-    public List<EmployeeHomeAdminDTO> getEmployeeAccountOnline() {
-        return employeeService.findByStatus();
+    public List<EmployeeHomeAdminDTO> getEmployeeAccountOnline(
+            @AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity) {
+        return employeeService.findByStatus(employeeAccountEntity.getEmployee().getId());
     }
 
     // Tìm kiếm nhân viên theo tên và phòng ban (có thể bỏ để dùng frontend làm)
@@ -108,7 +109,7 @@ public class EmployeeController {
     }
 
     // Nhân viên đăng ký bảo hiểm
-    @PostMapping("/insurance/add")
+    @PostMapping("/employee/insurance/add")
     public ResponseEntity<?> addInsurance(@AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity,
             @RequestBody Map<String, List<Integer>> request) {
         try {
@@ -175,6 +176,50 @@ public class EmployeeController {
             }
             employeeService.changeEmployeeInfo(infoChanged, employeeId);
             return ResponseEntity.ok("Employee information changed successfully");
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("An error occurred while loading data: " + e.getMessage());
+        }
+    }
+
+    // Lấy danh sách nhân viên có thể giao việc theo role
+    // ADMIN → giám đốc bộ phận (MANAGER)
+    // MANAGER → trưởng phòng (LEAD) trong department mình quản lý
+    // LEAD → nhân viên (STAFF) trong phòng mình
+    @GetMapping("/employee/assignable")
+    public ResponseEntity<?> getAssignableEmployees(
+            @AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity) {
+        try {
+            if (employeeAccountEntity == null) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User is not authenticated");
+            }
+            String role = employeeAccountEntity.getRole();
+            if (role.equals("STAFF")) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body("Nhân viên không có quyền giao việc");
+            }
+            return ResponseEntity
+                    .ok(employeeService.getAssignableEmployees(employeeAccountEntity.getEmployee().getId()));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("An error occurred while loading data: " + e.getMessage());
+        }
+    }
+
+    // Lấy danh sách nhân viên đã được giao việc
+    @GetMapping("/employee/assigned-tasks/{taskId}")
+    public ResponseEntity<?> getAssignedTasks(@AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity,
+            @PathVariable Integer taskId) {
+        try {
+            if (employeeAccountEntity == null) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User is not authenticated");
+            }
+            String role = employeeAccountEntity.getRole();
+            if (role.equals("STAFF")) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                        .body("Nhân viên không có quyền xem danh sách nhân viên đã được giao việc");
+            }
+            return ResponseEntity.ok(employeeService.getAssignedTasks(taskId));
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body("An error occurred while loading data: " + e.getMessage());
