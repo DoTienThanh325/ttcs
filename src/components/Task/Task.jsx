@@ -350,7 +350,9 @@ const Tasks = () => {
                     )
                 ) : (
                     createdTasks.length === 0 ? (
-                        <div className="empty-state"><p>Bạn chưa tạo công việc nào.</p></div>
+                        <div className="empty-state">
+                            {activeTab === 'assignedToMe' ? <p>Bạn chưa tạo công việc nào.</p> : <p>Bạn không có công việc nào được giao.</p>}
+                        </div>
                     ) : (
                         createdTasks.map(task => (
                             <TaskCard key={task.id} task={task}

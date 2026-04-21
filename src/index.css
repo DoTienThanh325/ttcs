@@ -409,6 +409,14 @@ body {
   margin-bottom: 8px;
 }
 
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
 .input-with-icon {
   position: relative;
   display: flex;
@@ -637,7 +645,8 @@ body {
 /* ═══════════════════════════════════════════════════
    5. CARDS & PAGE STRUCTURE
    ═══════════════════════════════════════════════════ */
-.page-card {
+.page-card,
+.change-password-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
@@ -645,6 +654,12 @@ body {
   box-shadow: var(--shadow-card);
   animation: slideUp 0.35s ease both;
 }
+
+.change-password-card {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
 
 .page-header {
   display: flex;
@@ -1961,8 +1976,33 @@ legend {
 .payroll-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  max-width: 520px;
+  gap: 28px;
+  width: 100%;
+  padding: 28px;
+  border-radius: var(--r-lg);
+}
+
+.payroll-form .form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  grid-template-columns: none;
+}
+
+.payroll-form .form-row:last-child {
+  margin-top: 12px;
+}
+
+.payroll-form button {
+  width: 100%;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all var(--transition);
 }
 
 .payroll-error-text {
@@ -2025,6 +2065,44 @@ legend {
 .empty-icon {
   color: var(--text-subtle);
   opacity: 0.5;
+}
+
+/* News list - empty state */
+.news-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.03), transparent);
+  border: 1px dashed var(--border);
+  border-radius: var(--r-md);
+  gap: 12px;
+}
+
+.news-empty .empty-icon {
+  font-size: 56px;
+  color: var(--text-subtle);
+  opacity: 0.5;
+}
+
+.news-empty .news-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-base);
+}
+
+.news-empty .news-desc {
+  max-width: 640px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.news-empty .news-actions {
+  display: flex;
+  gap: 8px;
 }
 
 .loading-container {
@@ -2573,6 +2651,7 @@ img {
   max-width: 100%;
 }
 
+
 .change-password-title,
 .insurances-title,
 .dependents-title {
@@ -2883,6 +2962,59 @@ img {
   color: #5b21b6;
 }
 
+/* Attendance Status Badges (Check-in Management) */
+.attendance-status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.attendance-status-late {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.attendance-status-on-time {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.attendance-status-early {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.attendance-status-no-data {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+/* Online Status Badges (Check-in Management) */
+.online-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.online-badge-active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.online-badge-offline {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
 
 /* ═══════════════════════════════════════════════════
    29. PROFILE SECTIONS — Insurances / DependentList
@@ -3036,7 +3168,7 @@ a.sidebar-link.active,
    ═══════════════════════════════════════════════════ */
 .insurances-page {
   animation: slideUp 0.35s ease both;
-  max-width: 700px;
+  max-width: 100%;
 }
 
 .insurances-header {
@@ -3182,4 +3314,135 @@ a.sidebar-link.active,
 
 .mb-20 {
   margin-bottom: 20px;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   22. EDUCATION LEVEL PAGE
+   ═══════════════════════════════════════════════════ */
+.education-level-page {
+  animation: slideUp 0.35s ease both;
+}
+
+.education-level-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.education-level-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+  transition: color var(--transition);
+}
+
+.education-level-back:hover {
+  color: var(--primary-dark);
+}
+
+.education-form-box {
+  margin-bottom: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  animation: slideUp 0.35s ease both;
+}
+
+.education-form-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-base);
+  margin-bottom: 18px;
+}
+
+.education-list-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-base);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.education-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.education-table thead {
+  background: var(--bg-page);
+}
+
+.education-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.education-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--text-base);
+}
+
+.education-table tbody tr {
+  transition: background var(--transition);
+}
+
+.education-table tbody tr:hover {
+  background: var(--primary-glass);
+}
+
+.education-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.qualification-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: #ede9fe;
+  color: #7c3aed;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.education-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  gap: 8px;
+}
+
+.education-empty-state p {
+  line-height: 1.6;
 }

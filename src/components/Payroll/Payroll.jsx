@@ -153,7 +153,7 @@ const Payroll = () => {
                     <h2 className="payroll-section-title">Thiết lập kỳ lương mới cho nhân viên</h2>
 
                     <form onSubmit={handleCreatePayroll} className="payroll-form">
-                        <div>
+                        <div className="form-row">
                             <label className="form-label">Nhân viên nhận lương *</label>
                             <select
                                 className="form-select"
@@ -169,7 +169,7 @@ const Payroll = () => {
                             )}
                         </div>
 
-                        <div>
+                        <div className="form-row">
                             <label className="form-label">Thưởng thêm tháng này (VNĐ) *</label>
                             <input
                                 className="form-input"
@@ -179,10 +179,9 @@ const Payroll = () => {
                                 value={form.monthlyBonus}
                                 onChange={(e) => setForm({ ...form, monthlyBonus: e.target.value })}
                             />
-                            <p className="payroll-form-hint">Lương cơ bản và hệ số được hệ thống trích xuất tự động từ Hợp đồng.</p>
                         </div>
 
-                        <div>
+                        <div className="form-row">
                             <button type="submit" className="btn btn-success" disabled={loading || employees.length === 0}>
                                 {loading ? 'Đang khởi tạo...' : <><PlusCircle size={18} /> Phát hành phiếu lương</>}
                             </button>

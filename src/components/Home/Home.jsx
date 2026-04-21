@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useNavigate, NavLink, Outlet } from 'react-router-dom';
 import {
     Home as HomeIcon, Users, Building2, CheckSquare,
-    FileText, DollarSign, UserCircle, LogOut
+    FileText, DollarSign, UserCircle, LogOut, Clock
 } from 'lucide-react';
 
 const Home = () => {
@@ -53,6 +53,11 @@ const Home = () => {
                     {
                         role === 'admin' && <NavLink to="/home/employees-online" className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}`}>
                             <Users size={17} /> Nhân viên
+                        </NavLink>
+                    }
+                    {
+                        role !== 'staff' && <NavLink to="/home/checkin-management" className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}`}>
+                            <Clock size={17} /> Chấm công
                         </NavLink>
                     }
                     {

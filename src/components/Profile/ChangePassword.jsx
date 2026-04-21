@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Eye, EyeOff, ArrowLeft, KeyRound } from "lucide-react";
+import { Eye, EyeOff, ArrowLeft, KeyRound, Lock } from "lucide-react";
 
 const ChangePassword = () => {
     const token = localStorage.getItem('token');
@@ -92,8 +92,8 @@ const ChangePassword = () => {
             <button className="form-page-back" onClick={() => window.history.back()}>
                 <ArrowLeft size={16} /> Quay lại Profile
             </button>
-            <div className="page-card">
-                <h2 className="form-page-title">Đổi mật khẩu tài khoản</h2>
+            <div className="change-password-card">
+                <h2 className="form-page-title"><Lock size={20} color="var(--primary)" /> Đổi mật khẩu tài khoản</h2>
 
                 {message.text && (
                     <div className={`alert ${message.type === 'success' ? 'alert-success' : 'alert-error'}`}>

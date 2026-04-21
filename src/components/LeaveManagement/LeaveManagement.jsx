@@ -243,7 +243,7 @@ const LeaveManagement = () => {
                 <div className="page-card">
                     <h2 className="home-section-title" style={{ marginBottom: '15px' }}><Send size={20} /> Gửi Đơn Xin Nghỉ Có Phép</h2>
                     <form onSubmit={submitLeaveRequest} className="form-column-group">
-                        <div className="form-grid-2">
+                        <div className="form-row">
                             <div>
                                 <label className="form-label">Loại nghỉ phép</label>
                                 <select className="form-select" name="leaveType" value={formData.leaveType} onChange={handleInputChange}>

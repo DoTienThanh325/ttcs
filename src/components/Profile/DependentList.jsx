@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowLeft, Plus } from 'lucide-react';
+import { ArrowLeft, Plus, Users } from 'lucide-react';
 
 const DependentList = () => {
     const location = useLocation();
@@ -39,7 +39,7 @@ const DependentList = () => {
                 </Link>
             </div>
 
-            <h2 className="home-section-title">Danh sách người phụ thuộc</h2>
+            <h2 className="home-section-title"><Users size={20} color="var(--primary)" /> Danh sách người phụ thuộc</h2>
 
             {dependentsList.length > 0 ? (
                 <table className="dependent-table">

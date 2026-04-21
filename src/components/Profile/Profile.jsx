@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { User, Calendar, Mail, Phone, MapPin, Briefcase, Building2, DollarSign, FileText, Shield, Users } from 'lucide-react';
+import { User, Calendar, Mail, Phone, MapPin, Briefcase, Building2, DollarSign, FileText, Shield, Users, Lock, BookOpen } from 'lucide-react';
 
 const Profile = () => {
     const [profile, setProfile] = useState(null);
@@ -200,6 +200,18 @@ const Profile = () => {
                     </Link>
                 </div>
 
+                {/* Bằng cấp */}
+                <div className="profile-section">
+                    <div className="profile-section-title">Bằng cấp</div>
+                    <p className="profile-section-desc">
+                        Thông tin bằng cấp và trình độ học vấn.
+                    </p>
+                    <Link to="/home/profile/education-level"
+                        className="btn btn-primary btn-inline">
+                        <BookOpen size={16} /> Xem chi tiết
+                    </Link>
+                </div>
+
                 {/* Đổi mật khẩu */}
                 <div className="profile-section">
                     <div className="profile-section-title">Bảo mật tài khoản</div>
@@ -208,7 +220,7 @@ const Profile = () => {
                     </p>
                     <Link to="/home/profile/change-password" state={{ userId: profile.id }}
                         className="btn btn-ghost btn-inline">
-                        🔒 Đổi mật khẩu
+                        <Lock size={16} /> Đổi mật khẩu
                     </Link>
                 </div>
             </div>

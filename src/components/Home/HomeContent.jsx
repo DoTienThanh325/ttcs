@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Plus } from 'lucide-react';
+import { ArrowLeft, Plus, FileText } from 'lucide-react';
 
 const HomeContent = () => {
     const navigate = useNavigate();
     const [newsList, setNewsList] = useState([]);
     const [selectedNews, setSelectedNews] = useState(null);
+    const role = localStorage.getItem('role').toLowerCase();
 
     useEffect(() => {
         const token = localStorage.getItem('token');
@@ -50,6 +51,12 @@ const HomeContent = () => {
     return (
         <div className="home-page fade-in">
             <h2 className="home-section-title">Danh sách tin tức</h2>
+            {newsList.length === 0 && (
+                <div className="news-empty">
+                    <FileText className="empty-icon" size={56} />
+                    <div className="news-desc">Hiện tại không có tin tức mới nào.</div>
+                </div>
+            )}
             <ul className="news-list">
                 {newsList.map((news) => (
                     <li key={news.slug} className="news-item">
@@ -70,12 +77,16 @@ const HomeContent = () => {
                     </li>
                 ))}
             </ul>
-            <button
-                className="btn btn-success"
-                onClick={() => navigate('/home/create-news')}
-            >
-                <Plus size={16} /> Thêm bài viết mới
-            </button>
+            {
+                role === 'admin' && (
+                    <button
+                        className="btn btn-primary news-add-btn"
+                        onClick={() => navigate('/home/news/create')}
+                    >
+                        <Plus size={16} /> Thêm tin tức
+                    </button>
+                )
+            }
         </div>
     );
 }
