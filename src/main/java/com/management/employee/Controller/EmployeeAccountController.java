@@ -67,7 +67,7 @@ public class EmployeeAccountController {
         }
     }
 
-    @PutMapping("/change-avatar")
+    @PatchMapping("/change-avatar")
     public ResponseEntity<String> changeAvatar(@AuthenticationPrincipal EmployeeAccountEntity employeeAccountEntity,
             @RequestBody Map<String, String> request) {
         try {

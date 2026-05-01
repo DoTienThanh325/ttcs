@@ -3,8 +3,6 @@ package com.management.employee.Service.Impl;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.Map;
-import java.util.Optional;
 
 import com.management.employee.Converter.EmployeeConverter;
 
@@ -197,6 +195,12 @@ public class EmployeeAccountServiceImpl implements EmployeeAccountService {
             role = "LEAD";
         }
 
+        String avatarUrl = "";
+        if (employeeSignUpDTO.getGender().equals("Nam")) {
+            avatarUrl = "/src/assets/avatar-nam.jpg";
+        } else {
+            avatarUrl = "/src/assets/avatar-nu.jpg";
+        }
         EmployeeAccountEntity employeeAccount = EmployeeAccountEntity.builder()
                 .username(username)
                 .password(encodedPassword)
