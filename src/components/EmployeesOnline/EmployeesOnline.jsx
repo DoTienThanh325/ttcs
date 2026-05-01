@@ -230,7 +230,7 @@ const EmployeesOnline = () => {
                         <div>
                             <h1>Nhân viên đang Online</h1>
                             <p className="header-subtitle">
-                                ${employees.length} người đang hoạt động
+                                {employees.length} người đang hoạt động
                             </p>
                         </div>
                         <div className="header-actions">

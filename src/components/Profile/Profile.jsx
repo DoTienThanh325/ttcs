@@ -1,5 +1,6 @@
 /* eslint-disable no-unused-vars */
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import axios from "axios";
 import { Link } from "react-router-dom";
 import { User, Calendar, Mail, Phone, MapPin, Briefcase, Building2, DollarSign, FileText, Shield, Users, Lock, BookOpen } from 'lucide-react';
 
@@ -11,6 +12,8 @@ const Profile = () => {
     const [formData, setFormData] = useState({ name: "", birthday: "", gender: "", email: "", phoneNumber: "", address: "" });
     const [message, setMessage] = useState("");
     const [emailError, setEmailError] = useState("");
+    const fileInputRef = useRef();
+    const [avatarFile, setAvatarFile] = useState("");
 
     const parseDateForInput = (dateStr) => {
         if (!dateStr || !dateStr.includes('/')) return dateStr || "";
@@ -65,6 +68,58 @@ const Profile = () => {
         }
     };
 
+    // Xử lý thay đổi avatar
+    const handleClick = () => {
+        fileInputRef.current.click();
+    }
+
+    const handleAvatarChange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        // preview ngay lập tức
+        const previewUrl = URL.createObjectURL(file);
+        setAvatarFile(previewUrl);
+
+        try {
+            // upload lên server
+            const formData = new FormData();
+            formData.append("image", file);
+
+            const res = await fetch('http://localhost:8081/api/upload', {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${token}` },
+                body: formData
+            });
+
+            if (!res.ok) {
+                throw new Error('Upload thất bại');
+            }
+
+            const uploadedPath = await res.text(); // { data: "path/to/file" } hoặc chỉ chuỗi
+            const avatarUrl = "http://localhost:8081/" + uploadedPath;
+
+            // cập nhật avatar trên server
+            const updateRes = await fetch('http://localhost:8081/employee-accounts/change-avatar', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ avatarUrl: avatarUrl })
+            });
+
+            if (!updateRes.ok) {
+                throw new Error('Cập nhật avatar thất bại');
+            }
+
+            setAvatarFile(avatarUrl);
+            setProfile(prev => ({ ...prev, avatarUrl: avatarUrl }));
+        } catch (error) {
+            console.error('Error updating avatar:', error);
+            alert('Có lỗi xảy ra khi tải ảnh. Vui lòng thử lại.');
+            setAvatarFile(profile?.avatarUrl || ''); // revert về avatar cũ nếu có lỗi
+        }
+    }
+
+
     if (!profile) {
         return <div className="empty-state"><p>Đang tải thông tin...</p></div>;
     }
@@ -73,9 +128,13 @@ const Profile = () => {
         <div className="profile-page fade-in">
             {/* Hero banner */}
             <div className="profile-hero">
-                <div className="profile-avatar-wrap">
+                <div className="profile-avatar-wrap" onClick={handleClick}>
                     <img src={profile.avatarUrl} alt={profile.name} className="profile-avatar" />
                     <span className="profile-online-dot" />
+                    <div className="profile-avatar-overlay">
+                        <span>📷</span>
+                    </div>
+                    <input type="file" id="avatarUpload" className="profile-avatar-upload" onChange={handleAvatarChange} ref={fileInputRef} accept="image/*" />
                 </div>
                 <div>
                     <div className="profile-name">{profile.name}</div>

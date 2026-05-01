@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const CreateNews = () => {
@@ -10,8 +10,11 @@ const CreateNews = () => {
         imageUrl: ''
     });
 
+    const [imagePreview, setImagePreview] = useState(null);
+    const [isImageLoading, setIsImageLoading] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState(null);
+    const fileInputRef = useRef();
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -19,6 +22,48 @@ const CreateNews = () => {
             ...prevState,
             [name]: value
         }));
+    };
+
+    const handleImageChange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        // preview ngay lập tức
+        const previewUrl = URL.createObjectURL(file);
+        setImagePreview(previewUrl);
+
+        setIsImageLoading(true);
+        try {
+            // upload lên server
+            const uploadFormData = new FormData();
+            uploadFormData.append("image", file);
+
+            const res = await fetch('http://localhost:8081/api/upload', {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
+                body: uploadFormData
+            });
+
+            if (!res.ok) {
+                throw new Error('Upload thất bại');
+            }
+
+            const uploadedPath = await res.text();
+            const imageUrl = "http://localhost:8081/" + uploadedPath;
+
+            setFormData(prev => ({ ...prev, imageUrl: imageUrl }));
+            setError(null);
+        } catch (err) {
+            setError('Lỗi khi tải ảnh. Vui lòng thử lại.');
+            console.error('Error uploading image:', err);
+            setImagePreview(null);
+        } finally {
+            setIsImageLoading(false);
+        }
+    };
+
+    const handleClickImage = () => {
+        fileInputRef.current.click();
     };
 
     const handleSubmit = async (e) => {
@@ -84,14 +129,27 @@ const CreateNews = () => {
                 </div>
 
                 <div>
-                    <label className="form-label">Đường dẫn ảnh (Image URL):</label>
+                    <label className="form-label">Ảnh bài viết (Image):</label>
+                    <div className="news-image-upload" onClick={handleClickImage}>
+                        {imagePreview || formData.imageUrl ? (
+                            <img
+                                src={imagePreview || formData.imageUrl}
+                                alt="preview"
+                                className="news-image-preview"
+                            />
+                        ) : (
+                            <div className="news-image-placeholder">
+                                📷 Click để chọn ảnh
+                            </div>
+                        )}
+                        {isImageLoading && <div className="news-image-loading">Đang tải...</div>}
+                    </div>
                     <input
-                        type="text"
-                        name="imageUrl"
-                        value={formData.imageUrl}
-                        onChange={handleChange}
-                        className="form-input"
-                        placeholder="https://example.com/image.jpg"
+                        type="file"
+                        ref={fileInputRef}
+                        onChange={handleImageChange}
+                        accept="image/*"
+                        style={{ display: 'none' }}
                     />
                 </div>
 
